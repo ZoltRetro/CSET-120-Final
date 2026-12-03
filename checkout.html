@@ -36,6 +36,18 @@
     </div>
 
     <hr>
+            <div class="tip" id="tip">
+                <span>
+                    <button onclick="addTip(0.15)">15%</button>
+                    <button onclick="addTip(0.18)">18%</button>
+                    <button onclick="addTip(0.20)">20%</button>
+                    <button onclick="addTip(0)">No Tip</button>
+                </span>
+            </div>
+            <div class="custom-tip">
+                <label for="custom-tip">Custom Tip:</label>
+                <input type="number" id="custom-tip" placeholder="Enter tip amount" oninput="customTip()">
+            </div>
 
     <div class="final-total">
         <h2>Total</h2>
@@ -243,7 +255,7 @@
                 <span>Change Due:</span>
                 <strong id="cash-change">$0.00</strong>
             </div>
-
+        
             <p id="cash-error" class="cash-error"></p>
 
             <button type="button" onclick="submitDemoOrder('cash')">
