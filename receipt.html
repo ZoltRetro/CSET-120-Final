@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Receipt</title>
+    <link rel="stylesheet" href="receipt.css">
+    
+</head>
+<body>
+
+    <main class="receipt">
+
+        <header class="receipt-header">
+            <h1>ORDER CONFIRMED</h1>
+            <p>Thank you for ordering with us!</p>
+            <div class="receipt-check">✓</div>
+        </header>
+
+        <div class="receipt-details">
+            <div>
+                <span>Order Number</span>
+                <strong id="receipt-order-number">Loading...</strong>
+            </div>
+            <div>
+                <span>Date</span>
+                <strong id="receipt-date">Loading...</strong>
+            </div>
+            <div>
+                <span>Order Type</span>
+                <strong id="receipt-type">Loading...</strong>
+            </div>
+            <div>
+                <span>Payment</span>
+                <strong id="receipt-payment">Loading...</strong>
+            </div>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <h2>Your Items</h2>
+        <div id="receipt-items"></div>
+
+        <div class="receipt-divider"></div>
+
+        <h2 class="receipt-final-total">
+            Total <span id="receipt-total">$0.00</span>
+        </h2>
+
+        <div class="receipt-divider"></div>
+
+        <section class="order-tracker">
+            <h2>Track Your Order</h2>
+            <p id="order-stage">Order Received</p>
+
+            <div class="progress-track">
+                <div id="order-progress"></div>
+            </div>
+
+            <div class="progress-info">
+                <span id="progress-percent">0%</span>
+                <span id="time-remaining">Calculating...</span>
+            </div>
+
+            <div class="order-stages">
+                <span>Received</span>
+                <span>Preparing</span>
+                <span>Almost Ready</span>
+                <span>Ready!</span>
+            </div>
+        </section>
+
+        <footer class="receipt-footer">
+            <p>We appreciate your business!</p>
+            <button onclick="window.print()">Print Receipt</button>
+            <a href="index.html">Return to Menu</a>
+        </footer>
+
+    </main>
+<script src="script.js" defer></script>
+</body>
+</html>

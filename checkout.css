@@ -40,83 +40,910 @@
 
 }
 
-.checkout{
+/* CHECKOUT PAGE */
+
+.checkout-section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 35px;
+    background: #151010;
+    border: 1px solid #5c2424;
+    border-radius: 12px;
+    color: #f5e9d0;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+}
+
+.checkout-section h1 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 2.4rem;
     text-align: center;
-    font-size: 80px;
-    color: rgb(65, 85, 214);
-    margin-top: 50px;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
 }
 
-.checkout-container{
-    width: 100%;
-    padding: 13.5rem 0 8.5rem;
-    background-color: rgb(65, 85, 214);
-    margin-top:40px;
-}
-.checkout-box{
-    width:100%;
-    background-color:white;
-    width:60%;
-    border-radius: 45px;
-    padding: 5.5rem 4.5rem;
-    margin:0 auto;
+/* CHECKOUT ITEMS */
+
+.checkoutItems {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.payment-box{
-    width:30%;
-    border-radius: 45px;
-    border: 2px solid black;
-    padding-top:20px;
-    padding-bottom:20px;
-    margin:0 auto;
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 18px;
+    background: #211515;
+    border: 1px solid #492020;
+    border-radius: 10px;
+    transition: 0.25s ease;
 }
-.payment-container{
-    width: 100%;
-    padding: 13.5rem 0 8.5rem;
-    /* background-color: rgb(65, 85, 214); */
-    /* margin-top:40px; */
+
+.checkout-item:hover {
+    border-color: #d4af37;
+    transform: translateY(-2px);
 }
-.payment{
-    display: block;
-    margin: 0 auto;
-    padding: 10px 30px;
-    font-size: 20px;
-    background-color: rgb(65, 85, 214);
-    color: white;
+
+.checkout-item img {
+    width: 115px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #8f101c;
+}
+
+.checkout-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.checkout-item-info h3 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 1.2rem;
+}
+
+.checkout-item-info p {
+    color: #c9bdb0;
+    font-size: 0.95rem;
+}
+
+/* PRICE BREAKDOWN */
+
+.price-breakdown {
+    margin-top: 35px;
+    padding: 25px;
+    background: #211515;
+    border: 1px solid #492020;
+    border-radius: 10px;
+}
+
+.price-breakdown > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    color: #d8c8b5;
+    font-size: 1.05rem;
+}
+
+.price-breakdown hr {
     border: none;
-    border-radius: 5px;
+    border-top: 1px solid #6b3434;
+    margin: 22px 0;
+}
+
+.price-breakdown .final-total {
+    margin-top: 25px;
+}
+
+.final-total h2 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 1.5rem;
+}
+
+.checkoutSubtotal,
+.checkoutTax,
+.checkoutTotal {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.checkoutTotal {
+    color: #d4af37;
+    font-size: 1.5rem;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .checkout-section {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .checkout-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .checkout-item {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .checkout-item img {
+        width: 85px;
+        height: 85px;
+    }
+
+    .checkout-item-info h3 {
+        font-size: 1rem;
+    }
+
+    .checkout-item-info p {
+        font-size: 0.85rem;
+    }
+
+    .price-breakdown {
+        padding: 18px;
+    }
+}
+
+/* PAYMENT SECTION */
+
+
+
+/* ==========================================
+   CHECKOUT MAIN CONTAINER
+========================================== */
+
+.checkout-section {
+    width: 92%;
+    max-width: 1150px;
+    margin: 60px auto;
+    padding: 40px;
+
+    background:
+        radial-gradient(ellipse at top right, rgba(143,16,28,0.13), transparent 45%),
+        linear-gradient(145deg, #1c1111, #0d0909);
+
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.55),
+        inset 0 0 40px rgba(143,16,28,0.04);
+
+    color: #f5e9d0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gold top decoration */
+
+.checkout-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 7%;
+    width: 86%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        #fff0b0,
+        #d4af37,
+        transparent
+    );
+}
+
+/* ==========================================
+   MAIN HEADING
+========================================== */
+
+.checkout-section > h1 {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: #e4c66c;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 18px rgba(212,175,55,0.15);
+}
+
+/* ==========================================
+   CHECKOUT ITEMS
+========================================== */
+
+.checkoutItems {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 20px;
+
+    background: linear-gradient(120deg, #251717, #170e0e);
+    border: 1px solid #593030;
+    border-radius: 12px;
+
+    transition: 0.3s ease;
+}
+
+.checkout-item:hover {
+    border-color: #d4af37;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+}
+
+.checkout-item img {
+    width: 120px;
+    height: 110px;
+    object-fit: cover;
+
+    border-radius: 9px;
+    border: 1px solid #8f101c;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.checkout-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.checkout-item-info h3 {
+    font-family: 'Cinzel', serif;
+    color: #e4c66c;
+    font-size: 1.2rem;
+}
+
+.checkout-item-info p {
+    color: #c9bdb0;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   PRICE BREAKDOWN
+========================================== */
+
+.price-breakdown {
+    margin-top: 35px;
+    padding: 30px;
+
+    background: linear-gradient(145deg, #211515, #160d0d);
+
+    border: 1px solid #713030;
+    border-radius: 12px;
+}
+
+.price-breakdown > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 15px 0;
+
+    color: #d8c8b5;
+    font-size: 1.05rem;
+}
+
+.price-breakdown hr {
+    border: none;
+    height: 1px;
+    margin: 25px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #713030,
+        #d4af37,
+        #713030,
+        transparent
+    );
+}
+
+.price-breakdown .final-total {
+    margin-top: 25px;
+}
+
+.final-total h2 {
+    font-family: 'Cinzel', serif;
+    color: #e4c66c;
+    font-size: 1.5rem;
+}
+
+.checkoutSubtotal,
+.checkoutTax,
+.checkoutTotal {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.checkoutTotal {
+    color: #e4c66c;
+}
+
+/* ==========================================
+   PAYMENT CONTAINER
+========================================== */
+
+.payment-container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 30px auto 70px;
+}
+
+.payment-box {
+    position: relative;
+    overflow: hidden;
+
+    padding: 40px;
+
+    background:
+        radial-gradient(ellipse at bottom left, rgba(143,16,28,0.12), transparent 45%),
+        linear-gradient(145deg, #1c1111, #0d0909);
+
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.5),
+        inset 0 0 35px rgba(143,16,28,0.04);
+
+    color: #f5e9d0;
+}
+
+/* ==========================================
+   PAYMENT HEADINGS
+========================================== */
+
+.delivery-heading {
+    font-family: 'Cinzel', serif;
+    color: #e4c66c;
+    font-size: 1.65rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+
+.delivery-heading::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 2px;
+    margin-top: 12px;
+    background: #8f101c;
+}
+
+.payment-subheading {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+/* ==========================================
+   DELIVERY OPTION
+========================================== */
+
+.delivery-option {
+    width: 100%;
+    padding: 16px;
+
+    background: #211515;
+    color: #f5e9d0;
+
+    border: 1px solid #713030;
+    border-radius: 8px;
+
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.delivery-option:hover,
+.delivery-option:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 12px rgba(212,175,55,0.12);
+}
+
+.delivery-option option {
+    background: #211515;
+    color: white;
+}
+
+.wait-time {
+    color: #bbaea0;
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   DELIVERY INFORMATION
+========================================== */
+
+#delivery-fields {
+    margin-top: 25px;
+    padding: 30px;
+
+    background: linear-gradient(145deg, #251717, #170e0e);
+
+    border: 1px solid #713030;
+    border-radius: 12px;
+
+    animation: checkoutFade 0.3s ease;
+}
+
+#delivery-fields label,
+#card-fields label,
+#cash-fields label {
+    display: block;
+    margin: 18px 0 9px;
+
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+}
+
+#delivery-fields input,
+#delivery-fields textarea,
+#card-fields input,
+#cash-amount {
+    width: 100%;
+    padding: 15px;
+
+    background: #100b0b;
+    color: #f5e9d0;
+
+    border: 1px solid #593030;
+    border-radius: 7px;
+
+    font-size: 0.95rem;
+    outline: none;
+
+    transition: 0.25s ease;
+}
+
+#delivery-fields input:focus,
+#delivery-fields textarea:focus,
+#card-fields input:focus,
+#cash-amount:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 12px rgba(212,175,55,0.1);
+}
+
+#delivery-fields input::placeholder,
+#delivery-fields textarea::placeholder,
+#card-fields input::placeholder {
+    color: #796c60;
+}
+
+#delivery-fields textarea {
+    resize: vertical;
+}
+
+.card-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* ==========================================
+   PAYMENT METHOD CARDS
+========================================== */
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.payment-choice {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-height: 125px;
+    padding: 20px 12px;
+    margin: 0 !important;
+
+    background: linear-gradient(145deg, #251818, #170e0e);
+
+    border: 1px solid #593030;
+    border-radius: 12px;
+
+    color: #d9cbbb !important;
+    font-family: 'Cinzel', serif;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.payment-choice:hover {
+    transform: translateY(-4px);
+    border-color: #b28d36;
+    background: #2d1919;
+}
+
+.payment-choice:has(input:checked) {
+    background: linear-gradient(145deg, #3a1a1a, #211010);
+    border: 1px solid #d4af37;
+
+    color: #f5d879 !important;
+
+    box-shadow:
+        0 0 18px rgba(212,175,55,0.12),
+        inset 0 0 20px rgba(212,175,55,0.04);
+}
+
+.payment-choice input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #d4af37;
     cursor: pointer;
 }
 
-.total{
-    text-align: center;
-    font-size: 20px;
-    padding-bottom: 20px;
+/* ==========================================
+   CASH PAYMENT
+========================================== */
+
+#cash-fields {
+    margin-top: 25px;
+    animation: checkoutFade 0.3s ease;
 }
 
-.wait-time{
-    text-align: center;
-    font-size: 20px;
-    padding-bottom: 40px;
-    padding-top: 20px;
+.cash-notice {
+    padding: 20px;
+    margin-top: 15px;
+
+    background: #211515;
+    border-left: 4px solid #d4af37;
+    border-radius: 7px;
+
+    color: #e6d6c2;
+    line-height: 1.6;
 }
 
-.delivery-heading{
-    text-align: center;
-    font-size: 30px;
-    padding-bottom: 20px;
+.cash-quick-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
 }
 
-.delivery-option{
-    display: block;
-    margin: 0 auto;
-    padding: 10px 30px;
-    font-size: 20px;
-    background-color: rgb(65, 85, 214);
-    color: white;
-    border: none;
-    border-radius: 5px;
+.cash-quick-options button {
+    padding: 14px 8px;
+
+    background: #211515;
+    color: #e4c66c;
+
+    border: 1px solid #713030;
+    border-radius: 8px;
+
     cursor: pointer;
+    transition: 0.25s;
+}
+
+.cash-quick-options button:hover {
+    background: #481b1b;
+    border-color: #d4af37;
+    transform: translateY(-3px);
+}
+
+.cash-change {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+    padding: 20px;
+
+    background: #211515;
+    border: 1px solid #713030;
+    border-radius: 8px;
+
+    color: #f5e9d0;
+}
+
+.cash-change strong {
+    color: #d4af37;
+    font-size: 1.4rem;
+}
+
+.cash-error {
+    color: #ff7777;
+    margin-top: 12px;
+}
+
+/* ==========================================
+   CREDIT / DEBIT
+========================================== */
+
+#card-fields {
+    margin-top: 25px;
+    padding: 30px;
+
+    background: #211515;
+    border: 1px solid #593030;
+    border-radius: 12px;
+
+    animation: checkoutFade 0.3s ease;
+}
+
+.demo-notice {
+    color: #a99b8c;
+    font-size: 0.8rem;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   APPLE PAY
+========================================== */
+
+#apple-fields {
+    margin-top: 25px;
+    animation: checkoutFade 0.3s ease;
+}
+
+.apple-pay-display {
+    padding: 35px;
+
+    background: linear-gradient(145deg, #242424, #080808);
+
+    border: 1px solid #666;
+    border-radius: 12px;
+
+    color: white;
+    text-align: center;
+}
+
+.apple-pay-logo {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.apple-pay-display h3 {
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+}
+
+.apple-pay-display p {
+    color: #aaa;
+}
+
+.apple-order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px 0;
+    margin-top: 20px;
+
+    border-top: 1px solid #444;
+}
+
+.apple-order-total strong {
+    font-size: 1.5rem;
+}
+
+/* ==========================================
+   DIVIDERS
+========================================== */
+
+.payment-box hr {
+    border: none;
+    height: 1px;
+    margin: 35px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #713030,
+        #d4af37,
+        #713030,
+        transparent
+    );
+}
+
+/* ==========================================
+   FINAL ORDER TOTAL
+========================================== */
+
+.payment-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 30px;
+    padding: 25px 0;
+
+    border-top: 1px solid #593030;
+
+    color: #e6d6c2;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+}
+
+.payment-summary .checkoutTotal {
+    color: #e4c66c;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(212,175,55,0.2);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+#cash-fields > button,
+#card-fields > button {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    margin-top: 25px;
+
+    background: linear-gradient(90deg, #8f101c, #d4af37);
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.payment,
+.apple-pay-button {
+    width: 100%;
+    padding: 18px;
+    margin-top: 15px;
+
+    border-radius: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.payment {
+    background: linear-gradient(120deg, #8f101c, #570810);
+    color: #fff0d0;
+    border: 1px solid #d4af37;
+}
+
+.payment:hover {
+    background: linear-gradient(120deg, #b51b2b, #790d19);
+    box-shadow: 0 0 20px rgba(143,16,28,0.4);
+    transform: translateY(-3px);
+}
+
+.apple-pay-button {
+    background: #000;
+    color: white;
+    border: 1px solid #777;
+}
+
+.apple-pay-button:hover {
+    background: #292929;
+    border-color: white;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes checkoutFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 700px) {
+
+    .checkout-section,
+    .payment-container {
+        width: 95%;
+        margin: 25px auto;
+    }
+
+    .checkout-section,
+    .payment-box {
+        padding: 22px 18px;
+    }
+
+    .checkout-section > h1 {
+        font-size: 1.8rem;
+    }
+
+    .delivery-heading {
+        font-size: 1.3rem;
+    }
+
+    .checkout-item {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .checkout-item img {
+        width: 85px;
+        height: 85px;
+    }
+
+    .checkout-item-info h3 {
+        font-size: 1rem;
+    }
+
+    .checkout-item-info p {
+        font-size: 0.85rem;
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-choice {
+        flex-direction: row;
+        justify-content: flex-start;
+        min-height: 75px;
+        padding: 15px 20px;
+    }
+
+    .card-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .cash-quick-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .price-breakdown {
+        padding: 20px;
+    }
+
+    .payment-summary .checkoutTotal {
+        font-size: 1.5rem;
+    }
+
 }
 .footer {
     padding: 32px 20px;
@@ -158,12 +985,33 @@
 
 .account{
     display:none;
-    background-image: url(https://img.freepik.com/premium-vector/account-icon-user-icon-vector-graphics_292645-552.jpg);
-    background-repeat: no-repeat;
-    background-size: 3vw 5.7vh;
-    background-position: center;
     border-radius: 30px;;
-    height:40px;
-    width:40px;
+    height:60px;
+    width:60px;
 
+}
+#nav-profile-picture{
+    /* display:none; */
+    border-radius: 30px;;
+    height:60px;
+    width:60px;
+}
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    background: #151010;
+    border: 1px solid #8f101c;
+    border-radius: 15px;
+    color: #f5e6c8;
+}
+
+#profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #c9a44c;
+    margin-bottom: 15px;
 }

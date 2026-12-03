@@ -417,14 +417,35 @@ body {
 
 .account{
     display:none;
-    background-image: url(https://img.freepik.com/premium-vector/account-icon-user-icon-vector-graphics_292645-552.jpg);
-    background-repeat: no-repeat;
-    background-size: 3vw 5.7vh;
-    background-position: center;
     border-radius: 30px;;
-    height:40px;
-    width:40px;
+    height:60px;
+    width:60px;
 
+}
+#nav-profile-picture{
+    /* display:none; */
+    border-radius: 30px;;
+    height:60px;
+    width:60px;
+}
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    background: #151010;
+    border: 1px solid #8f101c;
+    border-radius: 15px;
+    color: #f5e6c8;
+}
+
+#profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #c9a44c;
+    margin-bottom: 15px;
 }
 
 
