@@ -6,15 +6,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
     <title>Document</title>
     <link rel="stylesheet" href="checkout.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
 </head>
 <body>
-    <div class="linkContainer">
-        <div class="name">Běi Dōng Nán Xī Měishí </div>
-        <div class="link" id="linkOne"><a href="index.html" class="link" id="linkOne">Menu</a></div>
-        <div class="link" id="linkThree"><a href="sign-up.html" class="link" id="linkThree">Sign-Up</a></div>
-        <div class="link" id="linkFour"><a href="login.html" class="link" id="linkFour">Login</a></div>
-         <div class="link" id="linkTwo"><a href="cart.html" class="link" id="linkTwo">🛒</a></div>
-    </div>
+     <header class="topbar">
+        <a class="brand" href="index.html">
+            <img src="images/logo.png" alt="Restaurant Logo">
+            <span>Běi Dōng Nán Xī Měishí</span>
+        </a>
+        <nav class="top-links">
+            <a class="active" href="index.html">Menu</a>
+            <a class="cart-link" href="cart.html" onclick="cartBoi()">🛒</a>
+            <a href="login.html" class="login">Login</a>
+            <a href="account.html" class="account"></a>
+            
+        </nav>
+    </header>
 
     <h1 class="checkout">Checkout</h1>
     
@@ -31,12 +38,12 @@
                 <option value="delivery">Delivery</option>
                 </select>
             <p class="wait-time">Estimated Wait Time: 30-45 minutes</p>
-            <p class="total">Estimated Total: $0.00</p>
-            <button class="payment">Proceed to Payment</button>
+            <p class="total"><span id="total"></span></p>
+            <button class="payment" id="payment" onclick="proceedToPayment()">Proceed to Payment</button>
         </div>
         </section>
 
     
-    <script src="checkout.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

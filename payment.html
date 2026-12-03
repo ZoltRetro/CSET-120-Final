@@ -7,13 +7,19 @@
     <link rel="stylesheet" href="payment.css">
 </head>
 <body>
-    <div class="linkContainer">
-        <div class="name">Běi Dōng Nán Xī Měishí </div>
-        <div class="link" id="linkOne"><a href="index.html" class="link" id="linkOne">Menu</a></div>
-        <div class="link" id="linkThree"><a href="sign-up.html" class="link" id="linkThree">Sign-Up</a></div>
-        <div class="link" id="linkFour"><a href="login.html" class="link" id="linkFour">Login</a></div>
-        <div class="link" id="linkTwo"><a href="cart.html" class="link" id="linkTwo">🛒</a></div>
-    </div>
+         <header class="topbar">
+        <a class="brand" href="index.html">
+            <img src="images/logo.png" alt="Restaurant Logo">
+            <span>Běi Dōng Nán Xī Měishí</span>
+        </a>
+        <nav class="top-links">
+            <a class="active" href="index.html">Menu</a>
+            <a class="cart-link" href="cart.html" onclick="cartBoi()">🛒</a>
+            <a href="login.html" class="login">Login</a>
+            <a href="account.html" class="account"></a>
+            
+        </nav>
+    </header>
     <header>Payment</header>
             <div class="shipping-container" id="shipping-container">
                 <form class="shipping-form" id="shipping-form">
@@ -66,10 +72,11 @@
         <div class="payment-container" id="payment-container">
             <div class="payment-method" id="payment-method">
                 <div class="dropdown">
-                    <button onclick="dropdown(this)"class="credit-debit" id="credit-debit">
+                    <button onclick="dropdown(this);card()"class="credit-debit" id="credit-debit">
                         Credit/Debit Card
                     </button>
                 <div class="dropdown-menu" id="dropdown-menu">
+                    <input type="text" id="name" name="name" placeholder="Name" required>
                     <input type="text" id="card-number" name="card-number" placeholder="Card Number" required>
                     <input type="text" id="expiration-date" name="expiration-date" placeholder="Expiration Date" required>
                     <input type="text" id="cvv" name="cvv" placeholder="CVV" required>
@@ -77,24 +84,26 @@
                     <input type="text" id="zip-code" name="zip-code" placeholder="ZIP Code" required>
                 </div>
             </div>
-                <button class="cash" id="cash">
+                <button onclick="cash()" class="cash" id="cash">
                     Cash
                 </button>
-                <input type="text" id="tip" name="tip" placeholder="Tip(optional)" required>
+                <label for="optional-tip">Tip:</label>
+                <input type="text" id="optional-tip" oninput="optionalTip()" name="tip" placeholder="Tip(optional)" required>
 <div class="tip" id="tip">
     <span>
-        <button>15%</button>
-        <button>18%</button>
-        <button>20%</button>
+        <button onclick="addTip(0.15)">15%</button>
+        <button onclick="addTip(0.18)">18%</button>
+        <button onclick="addTip(0.20)">20%</button>
+        <button onclick="addTip(0)">No Tip</button>
     </span>
     </div>
-        <p>Total: $0.00</p>
+        <p><span id="total"></span></p>
     </div>
         </div>
         <div class="checkout-container">
-        <button onclick="orderConfirmed()"class="Checkout" id="Checkout">Checkout</button>
+        <button onclick="orderConfirmed()"class="Checkout">Cash Out</button>
         </div>
 
-    <script src="payment.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
