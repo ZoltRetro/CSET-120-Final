@@ -16,13 +16,23 @@
             <a class="active" href="index.html">Menu</a>
             <a class="cart-link" href="cart.html" onclick="cartBoi()">🛒</a>
             <a href="login.html" class="login">Login</a>
-            <a href="account.html" class="account"></a>
+            <a href="account.html" class="account">
+                <img id="nav-profile-picture"
+                    src="images/default-profile.png"
+                    alt="Account">
+            </a>
             
         </nav>
     </header>
     <button class="log-out" onclick="managerLogOut()">Log Out</button>
+    <label for="profile-upload">Change Profile Picture</label>
+    <input type="file" id="profile-upload" accept="image/*">
+    <div class="profile-container">
+    <img id="profile-picture" src="images/default-profile.png" alt="Profile Picture">
 
-
+    <h2 id="profile-username"></h2>
+    <p id="profile-role"></p>
+</div>
 
     <footer class="footer">
         <div class="footer-brand">Běi Dōng Nán Xī Měishí</div>

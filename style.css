@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -197,6 +198,7 @@ body {
 
 .menu-item {
     overflow: hidden;
+    position: relative;
     background: #0d0a0a;
     border: 1px solid #382024;
     border-radius: 5px;
@@ -383,6 +385,8 @@ body {
 
 }
 
+
+
 .footer p {
     color: #766b64;
     font-size: 14px;
@@ -390,12 +394,202 @@ body {
 
 .account{
     display:none;
-    background-image: url(https://img.freepik.com/premium-vector/account-icon-user-icon-vector-graphics_292645-552.jpg);
-    background-repeat: no-repeat;
-    background-size: 3vw 5.7vh;
-    background-position: center;
     border-radius: 30px;;
-    height:40px;
-    width:40px;
+    height:60px;
+    width:60px;
 
+}
+#nav-profile-picture{
+    /* display:none; */
+    border-radius: 30px;;
+    height:60px;
+    width:60px;
+}
+.profile-container {
+    display: flex;
+    align-items: center;
+    padding: 30px;
+    background: #151010;
+    border: 1px solid #8f101c;
+    border-radius: 15px;
+    color: #f5e6c8;
+}
+
+#profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #c9a44c;
+    margin-bottom: 15px;
+}
+
+
+.removeThis {
+    display: none; 
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    width: 32px;
+    height: 32px;
+
+    background: #8f101c;
+    color: white;
+    border: 1px solid #c52b38;
+    border-radius: 50%;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+    z-index: 10;
+}
+
+.removeThis:hover {
+    background: #c52b38;
+    transform: scale(1.12);
+    box-shadow: 0 0 12px rgba(197, 43, 56, 0.6);
+    animation: shake 0.35s ease-in-out infinite;
+}
+@keyframes shake {
+    0%   { transform: translateX(0) rotate(0deg); }
+    20%  { transform: translateX(-3px) rotate(-5deg); }
+    40%  { transform: translateX(3px) rotate(5deg); }
+    60%  { transform: translateX(-3px) rotate(-5deg); }
+    80%  { transform: translateX(3px) rotate(5deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+
+.add-item-form {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+
+    width: 350px;
+    padding: 25px;
+
+    background: #151010;
+    border: 1px solid #8f101c;
+    border-radius: 12px;
+
+    color: #f5e6c8;
+}
+
+.add-item-form input,
+.add-item-form textarea {
+    padding: 12px;
+    background: #211515;
+    color: white;
+    border: 1px solid #8f101c;
+    border-radius: 6px;
+}
+
+.add-item-form button {
+    padding: 12px;
+    background: #8f101c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-item-form button:hover {
+    background: #c52b38;
+    transform: scale(1.03);
+}
+
+.continent-content {
+    padding: 15px 24px 24px;
+    background: #100b0c;
+}
+
+.food-category {
+    margin: 12px 0;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid #492027;
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+}
+
+.food-category > summary {
+    min-height: 58px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background .25s ease, color .25s ease;
+}
+
+.food-category > summary::-webkit-details-marker {
+    display: none;
+}
+
+.food-category > summary::after {
+    content: '+';
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+    background: var(--red);
+    border-radius: 50%;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    transition: transform .25s ease, background .25s ease;
+}
+
+.food-category > summary:hover,
+.food-category[open] > summary {
+    background: var(--panel-light);
+    color: var(--red-bright);
+}
+
+.food-category[open] > summary::after {
+    transform: rotate(45deg);
+    background: var(--red-bright);
+}
+
+/* FOOD GRID INSIDE CATEGORY */
+
+.food-category .food-grid {
+    padding: 22px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 22px;
+    border-top: 1px solid #492027;
+    animation: reveal .3s ease;
+}
+
+/* MANAGER BUTTONS */
+
+.food-category .add-menu-item,
+.food-category .remove-menu-item {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: 220px;
+    height: 45px;
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.food-category .add-menu-item:hover,
+.food-category .remove-menu-item:hover {
+    background: var(--red);
+    color: var(--cream);
+    border-color: var(--red-bright);
 }
