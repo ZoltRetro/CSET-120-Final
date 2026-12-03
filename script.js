@@ -714,6 +714,7 @@ function checkoutBoi() {
 
     let tax = subtotal * 0.06;
     let finalTotal = subtotal + tax;
+    localStorage.setItem("checkoutBoi", finalTotal);
 
     // UPDATE PRICE BREAKDOWN
 
@@ -1357,3 +1358,34 @@ window.calculateChange = function () {
     changeDisplay.textContent = `$${(cash - total).toFixed(2)}`;
 
 };
+
+function updateTotalWithTip() {
+    let total = Number(localStorage.getItem("checkoutBoi")) || 0;
+    let tip = Number(localStorage.getItem("tip")) || 0;
+    let updatedTotal = total + tip;
+    localStorage.setItem("updatedTotal", updatedTotal);
+    document.querySelectorAll(".checkoutTotal").forEach(element => {
+        element.textContent = `$${updatedTotal.toFixed(2)}`;
+    });
+}
+
+
+function addTip(percent){
+    let total = Number(localStorage.getItem("checkoutBoi")) || 0;
+    let tip = total * percent;
+    localStorage.setItem("tip", tip);
+    updateTotalWithTip();
+}
+
+function customTip(userInput) {
+    let customTipInput = document.getElementById("custom-tip");
+    let total = Number(localStorage.getItem("checkoutBoi")) || 0;
+    let tip = Number(customTipInput.value) || 0;
+    localStorage.setItem("tip", tip);
+    if(tip < 0){
+        alert("Tip cannot be negative!");
+        return;
+    }
+    updateTotalWithTip();
+}
+
