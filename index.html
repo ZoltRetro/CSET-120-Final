@@ -47,10 +47,495 @@
                 <button type="button" onclick="closeAddForm()">Cancel</button>
             </div>
                         <details class="continent">
+    <summary>
+        <span class="continent-number">01</span>
+        <span class="continent-name">Asia</span>
+        <span class="continent-hint">Explore Asia cuisine</span>
+        <span class="chevron">+</span>
+    </summary>
+
+    <div class="continent-content">
+
+        <!-- DRINKS -->
+        <details class="food-category">
+            <summary>Drinks</summary>
+            <div class="food-grid">
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/thai_iced_tea.jpg" alt="Thai Iced Tea">
+                    <div class="item-info">
+                        <h3>Thai Iced Tea</h3>
+                        <p>Strong brewed Thai tea mixed with creamy milk and served over ice.</p>
+                        <div class="item-meta">
+                            <span>$5.99</span>
+                            <span>220 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/matcha_latte.jpg" alt="Matcha Latte">
+                    <div class="item-info">
+                        <h3>Matcha Latte</h3>
+                        <p>Finely ground Japanese green tea blended with steamed milk for a smooth, earthy drink.</p>
+                        <div class="item-meta">
+                            <span>$6.49</span>
+                            <span>190 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/mango_lassi.jpg" alt="Mango Lassi">
+                    <div class="item-info">
+                        <h3>Mango Lassi</h3>
+                        <p>A refreshing Indian yogurt drink blended with sweet mango and a touch of cardamom.</p>
+                        <div class="item-meta">
+                            <span>$5.49</span>
+                            <span>240 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/vietnamese_iced_coffee.jpg" alt="Vietnamese Iced Coffee">
+                    <div class="item-info">
+                        <h3>Vietnamese Iced Coffee</h3>
+                        <p>Strong Vietnamese coffee slowly brewed and mixed with sweetened condensed milk over ice.</p>
+                        <div class="item-meta">
+                            <span>$5.99</span>
+                            <span>210 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
+                <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
+
+            </div>
+
+            <div class="add-item-form">
+                <h2>Add Menu Item</h2>
+                <input type="text" placeholder="Item Name">
+                <textarea placeholder="Description"></textarea>
+                <input type="number" placeholder="Price" step="0.01">
+                <input type="number" placeholder="Calories">
+                <input type="file" accept="image/*">
+                <button onclick="submitMenuItem(this)">Add Item</button>
+                <button onclick="closeAddForm(this)">Cancel</button>
+            </div>
+        </details>
+
+        <!-- APPETIZERS -->
+        <details class="food-category">
+            <summary>Appetizers</summary>
+            <div class="food-grid">
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/dim_sum.webp" alt="Dim Sum">
+                    <div class="item-info">
+                        <h3>Dim Sum</h3>
+                        <p>Assorted steamed dumplings filled with various ingredients, served with soy sauce.</p>
+                        <div class="item-meta">
+                            <span>$14.99</span>
+                            <span>600 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/spring_rolls.jpg" alt="Spring Rolls">
+                    <div class="item-info">
+                        <h3>Spring Rolls</h3>
+                        <p>Crispy rolls filled with fresh vegetables and served with a sweet chili dipping sauce.</p>
+                        <div class="item-meta">
+                            <span>$9.99</span>
+                            <span>350 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/gyoza.jpg" alt="Japanese Gyoza">
+                    <div class="item-info">
+                        <h3>Japanese Gyoza</h3>
+                        <p>Pan-fried dumplings filled with seasoned pork and cabbage, served with a soy dipping sauce.</p>
+                        <div class="item-meta">
+                            <span>$11.99</span>
+                            <span>420 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/samosas.jpg" alt="Samosas">
+                    <div class="item-info">
+                        <h3>Samosas</h3>
+                        <p>Golden fried pastry pockets filled with spiced potatoes and peas, served with chutney.</p>
+                        <div class="item-meta">
+                            <span>$8.99</span>
+                            <span>400 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
+                <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
+
+            </div>
+
+            <div class="add-item-form">
+                <h2>Add Menu Item</h2>
+                <input type="text" placeholder="Item Name">
+                <textarea placeholder="Description"></textarea>
+                <input type="number" placeholder="Price" step="0.01">
+                <input type="number" placeholder="Calories">
+                <input type="file" accept="image/*">
+                <button onclick="submitMenuItem(this)">Add Item</button>
+                <button onclick="closeAddForm(this)">Cancel</button>
+            </div>
+        </details>
+
+        <!-- MAIN COURSES -->
+        <details class="food-category">
+            <summary>Main Courses</summary>
+            <div class="food-grid">
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/shawarma.webp" alt="Shawarma">
+                    <div class="item-info">
+                        <h3>Shawarma</h3>
+                        <p>Marinated, seasoned meat roasted to perfection and thinly sliced, served with fresh vegetables and a flavorful garlic sauce.</p>
+                        <div class="item-meta">
+                            <span>$12.99</span>
+                            <span>750 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/wagyu_steak.avif" alt="Wagyu Steak">
+                    <div class="item-info">
+                        <h3>Wagyu Steak</h3>
+                        <p>Premium Japanese Wagyu beef, known for its exceptional marbling and tenderness, grilled to perfection and served with a rich sauce.</p>
+                        <div class="item-meta">
+                            <span>$49.99</span>
+                            <span>1000 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/butter_chicken.jpg" alt="Butter Chicken">
+                    <div class="item-info">
+                        <h3>Butter Chicken</h3>
+                        <p>A creamy, spiced chicken dish cooked in a rich tomato-based sauce.</p>
+                        <div class="item-meta">
+                            <span>$18.99</span>
+                            <span>800 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/chicken-biryani.jpg" alt="Chicken Biryani">
+                    <div class="item-info">
+                        <h3>Chicken Biryani</h3>
+                        <p>Aromatic rice dish layered with spiced chicken and cooked to perfection.</p>
+                        <div class="item-meta">
+                            <span>$16.99</span>
+                            <span>750 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/dragon_roll.webp" alt="Dragon Roll Sushi">
+                    <div class="item-info">
+                        <h3>Dragon Roll Sushi</h3>
+                        <p>A popular sushi roll filled with shrimp tempura and cucumber, topped with fresh avocado and drizzled with savory eel sauce.</p>
+                        <div class="item-meta">
+                            <span>$15.99</span>
+                            <span>750 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/pork_ramen.jpg" alt="Japanese Pork Ramen">
+                    <div class="item-info">
+                        <h3>Japanese Pork Ramen</h3>
+                        <p>A comforting bowl of ramen noodles in a rich, savory broth, topped with tender pork and fresh vegetables.</p>
+                        <div class="item-meta">
+                            <span>$14.99</span>
+                            <span>750 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/laksa-soup.jpg" alt="Laksa Soup">
+                    <div class="item-info">
+                        <h3>Laksa Soup</h3>
+                        <p>A spicy Malaysian soup with a rich, aromatic broth, typically served with rice noodles and a variety of meats or seafood.</p>
+                        <div class="item-meta">
+                            <span>$12.99</span>
+                            <span>700 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/pad-thai.jpg" alt="Pad Thai">
+                    <div class="item-info">
+                        <h3>Pad Thai</h3>
+                        <p>A popular Thai stir-fried noodle dish made with rice noodles, eggs, tofu, and a flavorful sauce, garnished with peanuts and lime.</p>
+                        <div class="item-meta">
+                            <span>$17.99</span>
+                            <span>1500 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/peking_duck.jpg" alt="Peking Duck">
+                    <div class="item-info">
+                        <h3>Peking Duck</h3>
+                        <p>An iconic Chinese dish featuring crispy, golden duck served with thin pancakes, scallions, and a sweet and sour sauce.</p>
+                        <div class="item-meta">
+                            <span>$34.99</span>
+                            <span>1200 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/tom-yum-goong.jpg" alt="Tom Yum Goong">
+                    <div class="item-info">
+                        <h3>Tom Yum Goong</h3>
+                        <p>A hot and sour Thai soup made with shrimp, lemongrass, kaffir lime leaves, and chili peppers.</p>
+                        <div class="item-meta">
+                            <span>$14.99</span>
+                            <span>350 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/beef_bulgogi.jpg" alt="Beef Bulgogi">
+                    <div class="item-info">
+                        <h3>Beef Bulgogi</h3>
+                        <p>Thinly sliced Korean beef marinated in a savory blend of soy sauce, garlic, sesame oil, and sugar, then grilled with onions.</p>
+                        <div class="item-meta">
+                            <span>$19.99</span>
+                            <span>850 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/kung_pao_chicken.jpg" alt="Kung Pao Chicken">
+                    <div class="item-info">
+                        <h3>Kung Pao Chicken</h3>
+                        <p>Chinese stir-fried chicken tossed with peanuts, vegetables, dried chili peppers, and a bold sweet and savory sauce.</p>
+                        <div class="item-meta">
+                            <span>$17.99</span>
+                            <span>780 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
+                <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
+
+            </div>
+
+            <div class="add-item-form">
+                <h2>Add Menu Item</h2>
+                <input type="text" placeholder="Item Name">
+                <textarea placeholder="Description"></textarea>
+                <input type="number" placeholder="Price" step="0.01">
+                <input type="number" placeholder="Calories">
+                <input type="file" accept="image/*">
+                <button onclick="submitMenuItem(this)">Add Item</button>
+                <button onclick="closeAddForm(this)">Cancel</button>
+            </div>
+        </details>
+
+        <!-- DESSERTS -->
+        <details class="food-category">
+            <summary>Desserts</summary>
+            <div class="food-grid">
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/mochi.png" alt="Mochi">
+                    <div class="item-info">
+                        <h3>Mochi</h3>
+                        <p>A chewy Japanese rice cake made from steamed and pounded mochigome.</p>
+                        <div class="item-meta">
+                            <span>$7.99</span>
+                            <span>140 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/mango_sticky_rice.jpg" alt="Mango Sticky Rice">
+                    <div class="item-info">
+                        <h3>Mango Sticky Rice</h3>
+                        <p>Sweet Thai sticky rice served with fresh mango slices and rich coconut milk.</p>
+                        <div class="item-meta">
+                            <span>$9.99</span>
+                            <span>450 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/gulab_jamun.jpg" alt="Gulab Jamun">
+                    <div class="item-info">
+                        <h3>Gulab Jamun</h3>
+                        <p>Soft, deep-fried milk dumplings soaked in a fragrant cardamom and rose-scented syrup.</p>
+                        <div class="item-meta">
+                            <span>$8.99</span>
+                            <span>380 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item menu_items">
+                    <button class="removeThis" onclick="removeThis(this)">X</button>
+                    <img src="images/egg_tarts.jpg" alt="Egg Tarts">
+                    <div class="item-info">
+                        <h3>Egg Tarts</h3>
+                        <p>Flaky pastry shells filled with smooth, lightly sweetened egg custard.</p>
+                        <div class="item-meta">
+                            <span>$7.99</span>
+                            <span>280 calories</span>
+                        </div>
+                        <div class="addQuantContainer">
+                            <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
+                <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
+
+            </div>
+
+            <div class="add-item-form">
+                <h2>Add Menu Item</h2>
+                <input type="text" placeholder="Item Name">
+                <textarea placeholder="Description"></textarea>
+                <input type="number" placeholder="Price" step="0.01">
+                <input type="number" placeholder="Calories">
+                <input type="file" accept="image/*">
+                <button onclick="submitMenuItem(this)">Add Item</button>
+                <button onclick="closeAddForm(this)">Cancel</button>
+            </div>
+        </details>
+
+    </div>
+</details>
+
+            <details class="continent">
                 <summary>
-                    <span class="continent-number">01</span>
-                    <span class="continent-name">Asia</span>
-                    <span class="continent-hint">Explore Asia cuisine</span>
+                    <span class="continent-number">02</span>
+                    <span class="continent-name">Africa</span>
+                    <span class="continent-hint">Explore African cuisine</span>
                     <span class="chevron">+</span>
                 </summary>
 
@@ -60,10 +545,74 @@
                     <details class="food-category">
                         <summary>Drinks</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Hibiscus Bissap">
+                                <div class="item-info">
+                                    <h3>Hibiscus Bissap</h3>
+                                    <p>A refreshing West African drink made from dried hibiscus flowers, sugar, and water, creating a vibrant red beverage with a sweet and tart flavor.</p>
+                                    <div class="item-meta">
+                                        <span>$3.99</span>
+                                        <span>120 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Moroccan Mint Tea">
+                                <div class="item-info">
+                                    <h3>Moroccan Mint Tea</h3>
+                                    <p>A traditional North African green tea infused with fresh spearmint leaves and sweetened with sugar, commonly served as a symbol of hospitality.</p>
+                                    <div class="item-meta">
+                                        <span>$3.49</span>
+                                        <span>90 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Rooibos Tea">
+                                <div class="item-info">
+                                    <h3>Rooibos Tea</h3>
+                                    <p>A naturally caffeine-free South African herbal tea made from rooibos leaves, offering a smooth, earthy flavor with subtle hints of vanilla and honey.</p>
+                                    <div class="item-meta">
+                                        <span>$2.99</span>
+                                        <span>5 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Tamarind Juice">
+                                <div class="item-info">
+                                    <h3>Tamarind Juice</h3>
+                                    <p>A sweet and tangy African beverage prepared from tamarind pulp, water, and sugar, creating a refreshing drink with a distinctive fruity flavor.</p>
+                                    <div class="item-meta">
+                                        <span>$3.79</span>
+                                        <span>140 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
-                        
                     </details>
 
                     <!-- APPETIZERS -->
@@ -73,13 +622,13 @@
 
                             <article class="menu-item menu_items">
                                 <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/dim_sum.webp" alt="Dim Sum">
+                                <img src="" alt="Nigerian Puff-Puff">
                                 <div class="item-info">
-                                    <h3>Dim Sum</h3>
-                                    <p>Assorted steamed dumplings filled with various ingredients, served with soy sauce.</p>
+                                    <h3>Nigerian Puff-Puff</h3>
+                                    <p>Soft, golden-brown fried dough balls made from flour, yeast, sugar, and nutmeg, offering a slightly sweet and fluffy texture.</p>
                                     <div class="item-meta">
-                                        <span>$14.99</span>
-                                        <span>600 calories</span>
+                                        <span>$5.49</span>
+                                        <span>320 calories</span>
                                     </div>
                                     <div class="addQuantContainer">
                                         <button class="addItem" type="button" onclick="addItem(this)">+</button>
@@ -87,11 +636,57 @@
                                 </div>
                             </article>
 
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
-                            <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Kenyan Samosas">
+                                <div class="item-info">
+                                    <h3>Kenyan Samosas</h3>
+                                    <p>Crispy triangular pastries filled with seasoned ground beef, onions, and aromatic spices, fried until golden and served with a tangy dipping sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$6.49</span>
+                                        <span>280 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
 
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Moroccan Zaalouk">
+                                <div class="item-info">
+                                    <h3>Moroccan Zaalouk</h3>
+                                    <p>A traditional Moroccan eggplant and tomato salad cooked with garlic, olive oil, paprika, cumin, and fresh herbs, typically served with warm bread.</p>
+                                    <div class="item-meta">
+                                        <span>$5.99</span>
+                                        <span>180 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Ethiopian Sambusas">
+                                <div class="item-info">
+                                    <h3>Ethiopian Sambusas</h3>
+                                    <p>Crispy pastry pockets filled with seasoned lentils, onions, and traditional Ethiopian spices, fried until golden and served with a spicy dipping sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$5.99</span>
+                                        <span>260 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
+                            <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
-                        
                     </details>
 
                     <!-- MAIN COURSES -->
@@ -101,13 +696,13 @@
 
                             <article class="menu-item menu_items">
                                 <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/shawarma.webp" alt="Shawarma">
+                                <img src="" alt="Nigerian Jollof Rice">
                                 <div class="item-info">
-                                    <h3>Shawarma</h3>
-                                    <p>Marinated, seasoned meat roasted to perfection and thinly sliced, served with fresh vegetables and a flavorful garlic sauce.</p>
+                                    <h3>Nigerian Jollof Rice</h3>
+                                    <p>A beloved West African rice dish cooked in a rich tomato and pepper sauce with onions, garlic, and aromatic spices, often served with grilled chicken.</p>
                                     <div class="item-meta">
                                         <span>$12.99</span>
-                                        <span>750 calories</span>
+                                        <span>650 calories</span>
                                     </div>
                                     <div class="addQuantContainer">
                                         <button class="addItem" type="button" onclick="addItem(this)">+</button>
@@ -117,61 +712,13 @@
 
                             <article class="menu-item menu_items">
                                 <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/wagyu_steak.avif" alt="Wagyu Steak">
+                                <img src="" alt="Moroccan Chicken Tagine">
                                 <div class="item-info">
-                                    <h3>Wagyu Steak</h3>
-                                    <p>Premium Japanese Wagyu beef, known for its exceptional marbling and tenderness, grilled to perfection and served with a rich sauce.</p>
-                                    <div class="item-meta">
-                                        <span>$49.99</span>
-                                        <span>1000 calories</span>
-                                    </div>
-                                    <div class="addQuantContainer">
-                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="menu-item menu_items">
-                                <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/butter_chicken.jpg" alt="Butter Chicken">
-                                <div class="item-info">
-                                    <h3>Butter Chicken</h3>
-                                    <p>A creamy, spiced chicken dish cooked in a rich tomato-based sauce.</p>
-                                    <div class="item-meta">
-                                        <span>$18.99</span>
-                                        <span>800 calories</span>
-                                    </div>
-                                    <div class="addQuantContainer">
-                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="menu-item menu_items">
-                                <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/chicken-biryani.jpg" alt="Chicken Biryani">
-                                <div class="item-info">
-                                    <h3>Chicken Biryani</h3>
-                                    <p>Aromatic rice dish layered with spiced chicken and cooked to perfection.</p>
-                                    <div class="item-meta">
-                                        <span>$16.99</span>
-                                        <span>750 calories</span>
-                                    </div>
-                                    <div class="addQuantContainer">
-                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="menu-item menu_items">
-                                <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/dragon_roll.webp" alt="Dragon Roll Sushi">
-                                <div class="item-info">
-                                    <h3>Dragon Roll Sushi</h3>
-                                    <p>A popular sushi roll filled with shrimp tempura and cucumber, topped with fresh avocado and drizzled with savory eel sauce.</p>
+                                    <h3>Moroccan Chicken Tagine</h3>
+                                    <p>Tender chicken slow-cooked with preserved lemons, green olives, onions, and fragrant Moroccan spices, traditionally prepared in a cone-shaped clay pot and served with couscous.</p>
                                     <div class="item-meta">
                                         <span>$15.99</span>
-                                        <span>750 calories</span>
+                                        <span>720 calories</span>
                                     </div>
                                     <div class="addQuantContainer">
                                         <button class="addItem" type="button" onclick="addItem(this)">+</button>
@@ -181,13 +728,13 @@
 
                             <article class="menu-item menu_items">
                                 <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/pork_ramen.jpg" alt="Japanese Pork Ramen">
+                                <img src="" alt="Ethiopian Doro Wat">
                                 <div class="item-info">
-                                    <h3>Japanese Pork Ramen</h3>
-                                    <p>A comforting bowl of ramen noodles in a rich, savory broth, topped with tender pork and fresh vegetables.</p>
+                                    <h3>Ethiopian Doro Wat</h3>
+                                    <p>A rich and spicy Ethiopian chicken stew simmered with onions, berbere spice, butter, and hard-boiled eggs, traditionally served with soft, sour injera flatbread.</p>
                                     <div class="item-meta">
                                         <span>$14.99</span>
-                                        <span>750 calories</span>
+                                        <span>780 calories</span>
                                     </div>
                                     <div class="addQuantContainer">
                                         <button class="addItem" type="button" onclick="addItem(this)">+</button>
@@ -197,13 +744,13 @@
 
                             <article class="menu-item menu_items">
                                 <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/laksa-soup.jpg" alt="Laksa Soup">
+                                <img src="" alt="South African Bobotie">
                                 <div class="item-info">
-                                    <h3>Laksa Soup</h3>
-                                    <p>A spicy Malaysian soup with a rich, aromatic broth, typically served with rice noodles and a variety of meats or seafood.</p>
+                                    <h3>South African Bobotie</h3>
+                                    <p>A traditional South African baked dish made with spiced minced meat, dried fruit, and a creamy egg custard topping, served with yellow rice.</p>
                                     <div class="item-meta">
-                                        <span>$12.99</span>
-                                        <span>700 calories</span>
+                                        <span>$13.99</span>
+                                        <span>690 calories</span>
                                     </div>
                                     <div class="addQuantContainer">
                                         <button class="addItem" type="button" onclick="addItem(this)">+</button>
@@ -211,59 +758,9 @@
                                 </div>
                             </article>
 
-                            <article class="menu-item menu_items">
-                                <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/pad-thai.jpg" alt="Pad Thai">
-                                <div class="item-info">
-                                    <h3>Pad Thai</h3>
-                                    <p>A popular Thai stir-fried noodle dish made with rice noodles, eggs, tofu, and a flavorful sauce, garnished with peanuts and lime.</p>
-                                    <div class="item-meta">
-                                        <span>$17.99</span>
-                                        <span>1500 calories</span>
-                                    </div>
-                                    <div class="addQuantContainer">
-                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="menu-item menu_items">
-                                <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/peking_duck.jpg" alt="Peking Duck">
-                                <div class="item-info">
-                                    <h3>Peking Duck</h3>
-                                    <p>An iconic Chinese dish featuring crispy, golden duck served with thin pancakes, scallions, and a sweet and sour sauce.</p>
-                                    <div class="item-meta">
-                                        <span>$34.99</span>
-                                        <span>1200 calories</span>
-                                    </div>
-                                    <div class="addQuantContainer">
-                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="menu-item menu_items">
-                                <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/tom-yum-goong.jpg" alt="Tom Yum Goong">
-                                <div class="item-info">
-                                    <h3>Tom Yum Goong</h3>
-                                    <p>A hot and sour Thai soup made with shrimp, lemongrass, kaffir lime leaves, and chili peppers.</p>
-                                    <div class="item-meta">
-                                        <span>$14.99</span>
-                                        <span>350 calories</span>
-                                    </div>
-                                    <div class="addQuantContainer">
-                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
-
                         </div>
-                        
                     </details>
 
                     <!-- DESSERTS -->
@@ -273,13 +770,13 @@
 
                             <article class="menu-item menu_items">
                                 <button class="removeThis" onclick="removeThis(this)">X</button>
-                                <img src="images/mochi.png" alt="Mochi">
+                                <img src="" alt="Malva Pudding">
                                 <div class="item-info">
-                                    <h3>Mochi</h3>
-                                    <p>A chewy Japanese rice cake made from steamed and pounded mochigome.</p>
+                                    <h3>Malva Pudding</h3>
+                                    <p>A classic South African baked sponge pudding made with apricot jam, soaked in a warm buttery cream sauce and served soft and caramelized.</p>
                                     <div class="item-meta">
-                                        <span>$7.99</span>
-                                        <span>140 calories</span>
+                                        <span>$6.49</span>
+                                        <span>420 calories</span>
                                     </div>
                                     <div class="addQuantContainer">
                                         <button class="addItem" type="button" onclick="addItem(this)">+</button>
@@ -287,96 +784,67 @@
                                 </div>
                             </article>
 
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
-                            <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Basbousa">
+                                <div class="item-info">
+                                    <h3>Basbousa</h3>
+                                    <p>A traditional North African semolina cake soaked in sweet sugar syrup and flavored with rose water or orange blossom, often topped with almonds.</p>
+                                    <div class="item-meta">
+                                        <span>$5.49</span>
+                                        <span>350 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
 
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Koeksisters">
+                                <div class="item-info">
+                                    <h3>Koeksisters</h3>
+                                    <p>A traditional South African pastry made from braided dough, deep-fried until golden, and dipped in cold, sweet syrup for a crisp outside and sticky interior.</p>
+                                    <div class="item-meta">
+                                        <span>$5.99</span>
+                                        <span>380 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="" alt="Mandazi">
+                                <div class="item-info">
+                                    <h3>Mandazi</h3>
+                                    <p>East African fried dough pastries made with coconut milk, flour, sugar, and cardamom, lightly sweetened and enjoyed as a snack or dessert.</p>
+                                    <div class="item-meta">
+                                        <span>$4.99</span>
+                                        <span>290 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
+                            <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
-                        
                     </details>
 
                 </div>
             </details>
 
             <details class="continent">
-            <summary>
-                <span class="continent-number">02</span>
-                <span class="continent-name">Africa</span>
-                <span class="continent-hint">Explore Africa cuisine</span>
-                <span class="chevron">+</span>
-            </summary>
-
-            <div class="continent-content">
-
-                <!-- DRINKS -->
-                <details class="food-category">
-                    <summary>Drinks</summary>
-                    <div class="food-grid">
-                        <!-- Drink items go here -->
-                        <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
-                        <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
-                    </div>
-                    
-                </details>
-
-                <!-- APPETIZERS -->
-                <details class="food-category">
-                    <summary>Appetizers</summary>
-                    <div class="food-grid">
-                        <!-- Appetizer items go here -->
-                        <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
-                        <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
-                    </div>
-                    
-                </details>
-
-                <!-- MAIN COURSES -->
-                <details class="food-category">
-                    <summary>Main Courses</summary>
-                    <div class="food-grid">
-
-                        <article class="menu-item menu_items">
-                            <button class="removeThis" onclick="removeThis(this)">X</button>
-                            <img src="images/fufu.jpg" alt="Fufu">
-                            <div class="item-info">
-                                <h3>Fufu</h3>
-                                <p>A traditional West African dish made from starchy vegetables, typically cassava or yams, pounded into a smooth, dough-like consistency and served with flavorful soups or stews.</p>
-                                <div class="item-meta">
-                                    <span>$10.99</span>
-                                    <span>750 calories</span>
-                                </div>
-                                <div class="addQuantContainer">
-                                    <button class="addItem" type="button" onclick="addItem(this)">+</button>
-                                </div>
-                            </div>
-                            
-                        </article>
-
-                        <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
-                        <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
-
-                    </div>
-                        
-                </details>
-
-                <!-- DESSERTS -->
-                <details class="food-category">
-                    <summary>Desserts</summary>
-                    <div class="food-grid">
-                        <!-- Dessert items go here -->
-                        <button class="add-menu-item" onclick="managerAdd()">Add Menu Item</button>
-                        <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
-                    </div>
-                    
-                </details>
-
-            </div>
-        </details>
-
-            <details class="continent">
                 <summary>
                     <span class="continent-number">03</span>
                     <span class="continent-name">Europe</span>
-                    <span class="continent-hint">Explore Europe cuisine</span>
+                    <span class="continent-hint">Explore European cuisine</span>
                     <span class="chevron">+</span>
                 </summary>
 
@@ -386,20 +854,148 @@
                     <details class="food-category">
                         <summary>Drinks</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/european-lemonade.jpg" alt="European Lemonade">
+                                <div class="item-info">
+                                    <h3>European Lemonade</h3>
+                                    <p>A refreshing homemade lemonade made with fresh lemons, sugar, and sparkling water.</p>
+                                    <div class="item-meta">
+                                        <span>$4.99</span>
+                                        <span>150 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/espresso.jpg" alt="Espresso">
+                                <div class="item-info">
+                                    <h3>Espresso</h3>
+                                    <p>A strong Italian coffee made by forcing hot water through finely ground coffee beans.</p>
+                                    <div class="item-meta">
+                                        <span>$3.99</span>
+                                        <span>10 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/hot-chocolate.jpg" alt="European Hot Chocolate">
+                                <div class="item-info">
+                                    <h3>European Hot Chocolate</h3>
+                                    <p>A rich and creamy hot chocolate inspired by traditional French and Belgian recipes.</p>
+                                    <div class="item-meta">
+                                        <span>$5.99</span>
+                                        <span>320 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/iced-tea.jpg" alt="Peach Iced Tea">
+                                <div class="item-info">
+                                    <h3>Peach Iced Tea</h3>
+                                    <p>A chilled black tea infused with sweet peach flavor and served over ice.</p>
+                                    <div class="item-meta">
+                                        <span>$4.49</span>
+                                        <span>120 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
-                        
                     </details>
 
                     <!-- APPETIZERS -->
                     <details class="food-category">
                         <summary>Appetizers</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/bruschetta.jpg" alt="Bruschetta">
+                                <div class="item-info">
+                                    <h3>Bruschetta</h3>
+                                    <p>Toasted Italian bread topped with fresh tomatoes, garlic, basil, and olive oil.</p>
+                                    <div class="item-meta">
+                                        <span>$8.99</span>
+                                        <span>250 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/spanish-patatas-bravas.jpg" alt="Patatas Bravas">
+                                <div class="item-info">
+                                    <h3>Patatas Bravas</h3>
+                                    <p>Crispy Spanish fried potatoes served with a smoky paprika and tomato sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$9.99</span>
+                                        <span>350 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/french-onion-soup.jpg" alt="French Onion Soup">
+                                <div class="item-info">
+                                    <h3>French Onion Soup</h3>
+                                    <p>A traditional French soup made with caramelized onions, beef broth, and toasted bread topped with melted cheese.</p>
+                                    <div class="item-meta">
+                                        <span>$10.99</span>
+                                        <span>400 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/german-pretzel.jpg" alt="German Pretzel">
+                                <div class="item-info">
+                                    <h3>German Pretzel</h3>
+                                    <p>A soft, golden-brown Bavarian pretzel sprinkled with coarse salt and served with mustard.</p>
+                                    <div class="item-meta">
+                                        <span>$7.99</span>
+                                        <span>380 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
-                        
                     </details>
 
                     <!-- MAIN COURSES -->
@@ -487,18 +1083,64 @@
                                 </div>
                             </article>
 
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/beef-wellington.jpg" alt="Beef Wellington">
+                                <div class="item-info">
+                                    <h3>Beef Wellington</h3>
+                                    <p>A British classic featuring tender beef wrapped in mushroom duxelles and golden puff pastry.</p>
+                                    <div class="item-meta">
+                                        <span>$34.99</span>
+                                        <span>950 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/chicken-paprikash.jpg" alt="Chicken Paprikash">
+                                <div class="item-info">
+                                    <h3>Chicken Paprikash</h3>
+                                    <p>A Hungarian chicken dish simmered in a creamy paprika sauce and served with dumplings.</p>
+                                    <div class="item-meta">
+                                        <span>$21.99</span>
+                                        <span>750 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/schnitzel.jpg" alt="Wiener Schnitzel">
+                                <div class="item-info">
+                                    <h3>Wiener Schnitzel</h3>
+                                    <p>A traditional Austrian dish of thin breaded veal, pan-fried until golden and served with lemon.</p>
+                                    <div class="item-meta">
+                                        <span>$25.99</span>
+                                        <span>850 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
-
                         </div>
-
-                        
                     </details>
 
                     <!-- DESSERTS -->
                     <details class="food-category">
                         <summary>Desserts</summary>
                         <div class="food-grid">
+
 
                             <article class="menu-item menu_items">
                                 <button class="removeThis" onclick="removeThis(this)">X</button>
@@ -548,12 +1190,25 @@
                                 </div>
                             </article>
 
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/apple-strudel.jpg" alt="Apple Strudel">
+                                <div class="item-info">
+                                    <h3>Apple Strudel</h3>
+                                    <p>A traditional Austrian pastry filled with spiced apples, raisins, and cinnamon, wrapped in thin flaky dough.</p>
+                                    <div class="item-meta">
+                                        <span>$9.99</span>
+                                        <span>420 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
-
                         </div>
-
-                        
                     </details>
 
                 </div>
@@ -569,11 +1224,76 @@
 
                 <div class="continent-content">
 
-                    <!-- Drinks -->
+                    <!-- DRINKS -->
                     <details class="food-category">
                         <summary>Drinks</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/root_beer.jpg" alt="Root Beer">
+                                <div class="item-info">
+                                    <h3>Root Beer</h3>
+                                    <p>A classic North American soda with a sweet, creamy flavor and hints of vanilla and wintergreen.</p>
+                                    <div class="item-meta">
+                                        <span>$3.99</span>
+                                        <span>160 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/sweet_tea.jpg" alt="Southern Sweet Tea">
+                                <div class="item-info">
+                                    <h3>Southern Sweet Tea</h3>
+                                    <p>Freshly brewed black tea sweetened with sugar and served chilled over ice.</p>
+                                    <div class="item-meta">
+                                        <span>$3.49</span>
+                                        <span>130 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/maple_milkshake.jpg" alt="Maple Milkshake">
+                                <div class="item-info">
+                                    <h3>Maple Milkshake</h3>
+                                    <p>A thick vanilla milkshake blended with authentic Canadian maple syrup.</p>
+                                    <div class="item-meta">
+                                        <span>$6.99</span>
+                                        <span>480 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/agua_fresca.jpg" alt="Agua Fresca">
+                                <div class="item-info">
+                                    <h3>Agua Fresca</h3>
+                                    <p>A refreshing Mexican fruit drink made with fresh fruit, water, and a touch of sugar.</p>
+                                    <div class="item-meta">
+                                        <span>$4.49</span>
+                                        <span>110 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -589,11 +1309,76 @@
                         </div>
                     </details>
 
-                    <!-- Appetizers -->
+                    <!-- APPETIZERS -->
                     <details class="food-category">
                         <summary>Appetizers</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/nachos.jpg" alt="Loaded Nachos">
+                                <div class="item-info">
+                                    <h3>Loaded Nachos</h3>
+                                    <p>Crispy tortilla chips topped with melted cheese, jalapeños, salsa, sour cream, and seasoned beef.</p>
+                                    <div class="item-meta">
+                                        <span>$12.99</span>
+                                        <span>650 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/buffalo_wings.jpg" alt="Buffalo Wings">
+                                <div class="item-info">
+                                    <h3>Buffalo Wings</h3>
+                                    <p>Crispy chicken wings tossed in a tangy and spicy buffalo sauce, served with ranch dressing.</p>
+                                    <div class="item-meta">
+                                        <span>$14.99</span>
+                                        <span>720 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/poutine.jpg" alt="Poutine">
+                                <div class="item-info">
+                                    <h3>Poutine</h3>
+                                    <p>A Canadian favorite featuring crispy fries topped with cheese curds and rich brown gravy.</p>
+                                    <div class="item-meta">
+                                        <span>$11.99</span>
+                                        <span>600 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/jalapeno_poppers.jpg" alt="Jalapeño Poppers">
+                                <div class="item-info">
+                                    <h3>Jalapeño Poppers</h3>
+                                    <p>Fresh jalapeños stuffed with cream cheese, coated in crispy breadcrumbs, and fried until golden.</p>
+                                    <div class="item-meta">
+                                        <span>$9.99</span>
+                                        <span>480 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -609,7 +1394,7 @@
                         </div>
                     </details>
 
-                    <!-- Main Courses -->
+                    <!-- MAIN COURSES -->
                     <details class="food-category">
                         <summary>Main Courses</summary>
                         <div class="food-grid">
@@ -646,7 +1431,39 @@
                                 </div>
                             </article>
 
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/bbq_ribs.jpg" alt="BBQ Ribs">
+                                <div class="item-info">
+                                    <h3>BBQ Ribs</h3>
+                                    <p>Slow-cooked pork ribs coated in a smoky, sweet barbecue sauce and served with classic sides.</p>
+                                    <div class="item-meta">
+                                        <span>$27.99</span>
+                                        <span>1050 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/tacos.jpg" alt="Beef Tacos">
+                                <div class="item-info">
+                                    <h3>Beef Tacos</h3>
+                                    <p>Seasoned ground beef served in warm tortillas with lettuce, cheese, tomatoes, and fresh salsa.</p>
+                                    <div class="item-meta">
+                                        <span>$18.99</span>
+                                        <span>750 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -662,7 +1479,7 @@
                         </div>
                     </details>
 
-                    <!-- Desserts -->
+                    <!-- DESSERTS -->
                     <details class="food-category">
                         <summary>Desserts</summary>
                         <div class="food-grid">
@@ -683,7 +1500,55 @@
                                 </div>
                             </article>
 
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/apple_pie.jpg" alt="Apple Pie">
+                                <div class="item-info">
+                                    <h3>Apple Pie</h3>
+                                    <p>A traditional American dessert filled with cinnamon-spiced apples inside a flaky golden crust.</p>
+                                    <div class="item-meta">
+                                        <span>$8.99</span>
+                                        <span>420 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/brownies.jpg" alt="Chocolate Brownies">
+                                <div class="item-info">
+                                    <h3>Chocolate Brownies</h3>
+                                    <p>Rich and fudgy chocolate brownies with a soft center and a slightly crisp top.</p>
+                                    <div class="item-meta">
+                                        <span>$7.99</span>
+                                        <span>380 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/beavertails.jpg" alt="BeaverTails">
+                                <div class="item-info">
+                                    <h3>BeaverTails</h3>
+                                    <p>A Canadian fried pastry stretched into a flat oval and topped with cinnamon sugar and sweet toppings.</p>
+                                    <div class="item-meta">
+                                        <span>$9.99</span>
+                                        <span>450 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -716,7 +1581,72 @@
                     <details class="food-category">
                         <summary>Drinks</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/yerba_mate.jpg" alt="Yerba Mate">
+                                <div class="item-info">
+                                    <h3>Yerba Mate</h3>
+                                    <p>A traditional South American herbal tea with an earthy flavor, served hot or cold.</p>
+                                    <div class="item-meta">
+                                        <span>$4.99</span>
+                                        <span>30 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/chicha_morada.jpg" alt="Chicha Morada">
+                                <div class="item-info">
+                                    <h3>Chicha Morada</h3>
+                                    <p>A refreshing Peruvian purple corn drink infused with pineapple, cinnamon, and cloves.</p>
+                                    <div class="item-meta">
+                                        <span>$4.49</span>
+                                        <span>140 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/guarana.jpg" alt="Guaraná Soda">
+                                <div class="item-info">
+                                    <h3>Guaraná Soda</h3>
+                                    <p>A popular Brazilian carbonated drink made with the distinctive flavor of guaraná fruit.</p>
+                                    <div class="item-meta">
+                                        <span>$3.99</span>
+                                        <span>150 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/maracuya_juice.jpg" alt="Maracuyá Juice">
+                                <div class="item-info">
+                                    <h3>Maracuyá Juice</h3>
+                                    <p>A sweet and tangy passion fruit juice popular throughout South America.</p>
+                                    <div class="item-meta">
+                                        <span>$4.99</span>
+                                        <span>160 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -753,7 +1683,55 @@
                                 </div>
                             </article>
 
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/empanadas.jpg" alt="Beef Empanadas">
+                                <div class="item-info">
+                                    <h3>Beef Empanadas</h3>
+                                    <p>Golden pastry pockets filled with seasoned beef, onions, and spices.</p>
+                                    <div class="item-meta">
+                                        <span>$12.99</span>
+                                        <span>450 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/pao_de_queijo.jpg" alt="Pão de Queijo">
+                                <div class="item-info">
+                                    <h3>Pão de Queijo</h3>
+                                    <p>Brazilian cheese bread with a crisp exterior and a soft, chewy center.</p>
+                                    <div class="item-meta">
+                                        <span>$9.99</span>
+                                        <span>380 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/arepas.jpg" alt="Arepas">
+                                <div class="item-info">
+                                    <h3>Arepas</h3>
+                                    <p>Griddled corn cakes from Venezuela and Colombia, served with cheese and savory fillings.</p>
+                                    <div class="item-meta">
+                                        <span>$11.99</span>
+                                        <span>420 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -822,7 +1800,23 @@
                                 </div>
                             </article>
 
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/lomo_saltado.jpg" alt="Lomo Saltado">
+                                <div class="item-info">
+                                    <h3>Lomo Saltado</h3>
+                                    <p>A Peruvian stir-fry of tender beef, onions, tomatoes, and fries served with rice.</p>
+                                    <div class="item-meta">
+                                        <span>$22.99</span>
+                                        <span>850 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -848,7 +1842,7 @@
                                 <img src="images/tres_leches.jpg" alt="Tres Leches">
                                 <div class="item-info">
                                     <h3>Tres Leches</h3>
-                                    <p>A creamy and decadent dessert made with a rich, smooth filling and a buttery crust.</p>
+                                    <p>A moist sponge cake soaked in three kinds of milk and topped with whipped cream.</p>
                                     <div class="item-meta">
                                         <span>$13.99</span>
                                         <span>650 calories</span>
@@ -859,7 +1853,55 @@
                                 </div>
                             </article>
 
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/alfajores.jpg" alt="Alfajores">
+                                <div class="item-info">
+                                    <h3>Alfajores</h3>
+                                    <p>Delicate South American cookies filled with dulce de leche and dusted with powdered sugar.</p>
+                                    <div class="item-meta">
+                                        <span>$8.99</span>
+                                        <span>350 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/brigadeiros.jpg" alt="Brigadeiros">
+                                <div class="item-info">
+                                    <h3>Brigadeiros</h3>
+                                    <p>Rich Brazilian chocolate truffles made with condensed milk, cocoa, and chocolate sprinkles.</p>
+                                    <div class="item-meta">
+                                        <span>$7.99</span>
+                                        <span>320 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/picarones.jpg" alt="Picarones">
+                                <div class="item-info">
+                                    <h3>Picarones</h3>
+                                    <p>Peruvian ring-shaped fritters made with squash and sweet potato, served with spiced syrup.</p>
+                                    <div class="item-meta">
+                                        <span>$9.99</span>
+                                        <span>400 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -892,7 +1934,72 @@
                     <details class="food-category">
                         <summary>Drinks</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/lemon_lime_bitters.jpg" alt="Lemon Lime and Bitters">
+                                <div class="item-info">
+                                    <h3>Lemon Lime and Bitters</h3>
+                                    <p>A refreshing Australian drink made with lemonade, lime cordial, and aromatic bitters.</p>
+                                    <div class="item-meta">
+                                        <span>$4.99</span>
+                                        <span>120 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/flat_white.jpg" alt="Flat White">
+                                <div class="item-info">
+                                    <h3>Flat White</h3>
+                                    <p>A popular Australian and New Zealand coffee made with espresso and smooth steamed milk.</p>
+                                    <div class="item-meta">
+                                        <span>$5.49</span>
+                                        <span>120 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/bubble_tea.jpg" alt="Taro Bubble Tea">
+                                <div class="item-info">
+                                    <h3>Taro Bubble Tea</h3>
+                                    <p>A sweet Pacific favorite inspired by island taro, blended with milk and chewy tapioca pearls.</p>
+                                    <div class="item-meta">
+                                        <span>$6.49</span>
+                                        <span>320 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/passionfruit_juice.jpg" alt="Passion Fruit Juice">
+                                <div class="item-info">
+                                    <h3>Passion Fruit Juice</h3>
+                                    <p>A tropical juice made from ripe passion fruit with a naturally sweet and tangy flavor.</p>
+                                    <div class="item-meta">
+                                        <span>$4.99</span>
+                                        <span>150 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -912,7 +2019,72 @@
                     <details class="food-category">
                         <summary>Appetizers</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/prawn_cocktail.jpg" alt="Prawn Cocktail">
+                                <div class="item-info">
+                                    <h3>Prawn Cocktail</h3>
+                                    <p>Chilled prawns served with crisp lettuce and a creamy, tangy seafood cocktail sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$14.99</span>
+                                        <span>350 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/paua_fritters.jpg" alt="Paua Fritters">
+                                <div class="item-info">
+                                    <h3>Paua Fritters</h3>
+                                    <p>New Zealand-style fritters made with minced abalone, herbs, and a light golden batter.</p>
+                                    <div class="item-meta">
+                                        <span>$16.99</span>
+                                        <span>420 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/damper_bread.jpg" alt="Damper Bread">
+                                <div class="item-info">
+                                    <h3>Damper Bread</h3>
+                                    <p>A traditional Australian soda bread with a crisp crust and soft center, served with butter.</p>
+                                    <div class="item-meta">
+                                        <span>$8.99</span>
+                                        <span>300 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/coconut_shrimp.jpg" alt="Coconut Shrimp">
+                                <div class="item-info">
+                                    <h3>Coconut Shrimp</h3>
+                                    <p>Crispy battered shrimp coated in shredded coconut and served with a tropical dipping sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$13.99</span>
+                                        <span>520 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -932,7 +2104,72 @@
                     <details class="food-category">
                         <summary>Main Courses</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/lamb_roast.jpg" alt="Roast Lamb">
+                                <div class="item-info">
+                                    <h3>Roast Lamb</h3>
+                                    <p>Tender roasted Australian lamb seasoned with rosemary and garlic, served with roasted vegetables.</p>
+                                    <div class="item-meta">
+                                        <span>$28.99</span>
+                                        <span>850 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/fish_and_chips.jpg" alt="Fish and Chips">
+                                <div class="item-info">
+                                    <h3>Fish and Chips</h3>
+                                    <p>Battered white fish fried until golden, served with thick-cut fries and tartar sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$21.99</span>
+                                        <span>950 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/hangi.jpg" alt="Hangi">
+                                <div class="item-info">
+                                    <h3>Hāngī</h3>
+                                    <p>A traditional Māori feast of meat and vegetables slow-cooked underground using heated stones.</p>
+                                    <div class="item-meta">
+                                        <span>$27.99</span>
+                                        <span>900 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/poke_bowl.jpg" alt="Tuna Poke Bowl">
+                                <div class="item-info">
+                                    <h3>Tuna Poke Bowl</h3>
+                                    <p>A Hawaiian-style bowl of marinated raw tuna served with rice, seaweed, vegetables, and sesame.</p>
+                                    <div class="item-meta">
+                                        <span>$22.99</span>
+                                        <span>680 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -952,7 +2189,72 @@
                     <details class="food-category">
                         <summary>Desserts</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/pavlova.jpg" alt="Pavlova">
+                                <div class="item-info">
+                                    <h3>Pavlova</h3>
+                                    <p>A crisp meringue dessert with a soft marshmallow center, topped with whipped cream and fresh fruit.</p>
+                                    <div class="item-meta">
+                                        <span>$12.99</span>
+                                        <span>380 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/lamington.jpg" alt="Lamington">
+                                <div class="item-info">
+                                    <h3>Lamington</h3>
+                                    <p>Australian sponge cake squares coated in chocolate icing and rolled in shredded coconut.</p>
+                                    <div class="item-meta">
+                                        <span>$8.99</span>
+                                        <span>350 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/anzac_biscuits.jpg" alt="ANZAC Biscuits">
+                                <div class="item-info">
+                                    <h3>ANZAC Biscuits</h3>
+                                    <p>Traditional Australian and New Zealand oat biscuits made with golden syrup and coconut.</p>
+                                    <div class="item-meta">
+                                        <span>$7.99</span>
+                                        <span>280 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/hokey_pokey_ice_cream.jpg" alt="Hokey Pokey Ice Cream">
+                                <div class="item-info">
+                                    <h3>Hokey Pokey Ice Cream</h3>
+                                    <p>New Zealand vanilla ice cream mixed with crunchy pieces of honeycomb toffee.</p>
+                                    <div class="item-meta">
+                                        <span>$9.99</span>
+                                        <span>420 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -986,7 +2288,72 @@
                     <details class="food-category">
                         <summary>Drinks</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/glacier_water.jpg" alt="Glacier Water">
+                                <div class="item-info">
+                                    <h3>Glacier Water</h3>
+                                    <p>Chilled sparkling water with blue raspberry, lime, and crushed ice.</p>
+                                    <div class="item-meta">
+                                        <span>$4.99</span>
+                                        <span>20 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/polar_hot_chocolate.jpg" alt="Polar Hot Chocolate">
+                                <div class="item-info">
+                                    <h3>Polar Hot Chocolate</h3>
+                                    <p>Thick hot chocolate topped with whipped cream and marshmallows.</p>
+                                    <div class="item-meta">
+                                        <span>$6.99</span>
+                                        <span>350 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/whiteout_milkshake.jpg" alt="Whiteout Milkshake">
+                                <div class="item-info">
+                                    <h3>Whiteout Milkshake</h3>
+                                    <p>A vanilla milkshake blended with white chocolate and finished with a snowy sugar rim.</p>
+                                    <div class="item-meta">
+                                        <span>$7.49</span>
+                                        <span>480 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/frozen_tundra.jpg" alt="Frozen Tundra">
+                                <div class="item-info">
+                                    <h3>Frozen Tundra</h3>
+                                    <p>A frozen blue raspberry and lemonade slush inspired by the icy Antarctic landscape.</p>
+                                    <div class="item-meta">
+                                        <span>$5.99</span>
+                                        <span>220 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -1006,7 +2373,72 @@
                     <details class="food-category">
                         <summary>Appetizers</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/fish_cakes.jpg" alt="Southern Ocean Fish Cakes">
+                                <div class="item-info">
+                                    <h3>Southern Ocean Fish Cakes</h3>
+                                    <p>Crispy fish cakes made with white fish, herbs, and breadcrumbs, served with a creamy dipping sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$13.99</span>
+                                        <span>480 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/potato_skins.jpg" alt="Research Station Potato Skins">
+                                <div class="item-info">
+                                    <h3>Research Station Potato Skins</h3>
+                                    <p>Loaded potato skins filled with melted cheese, crispy bacon, and sour cream.</p>
+                                    <div class="item-meta">
+                                        <span>$11.99</span>
+                                        <span>520 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/cheese_sticks.jpg" alt="Iceberg Cheese Sticks">
+                                <div class="item-info">
+                                    <h3>Iceberg Cheese Sticks</h3>
+                                    <p>Mozzarella sticks with a crunchy golden coating, served with warm marinara sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$10.99</span>
+                                        <span>450 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/krill_crunch_bites.jpg" alt="Krill Crunch Bites">
+                                <div class="item-info">
+                                    <h3>Krill Crunch Bites</h3>
+                                    <p>Crispy seafood bites served with a zesty lemon-garlic dipping sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$14.99</span>
+                                        <span>390 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -1026,7 +2458,72 @@
                     <details class="food-category">
                         <summary>Main Courses</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/seafood_chowder.jpg" alt="Polar Seafood Chowder">
+                                <div class="item-info">
+                                    <h3>Polar Seafood Chowder</h3>
+                                    <p>A hearty creamy chowder with shrimp, white fish, potatoes, and vegetables.</p>
+                                    <div class="item-meta">
+                                        <span>$24.99</span>
+                                        <span>850 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/beef_stew.jpg" alt="Expedition Beef Stew">
+                                <div class="item-info">
+                                    <h3>Expedition Beef Stew</h3>
+                                    <p>Slow-cooked beef with potatoes, carrots, and tender vegetables in a rich savory gravy.</p>
+                                    <div class="item-meta">
+                                        <span>$22.99</span>
+                                        <span>900 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/glacier_salmon.jpg" alt="Glacier-Crusted Salmon">
+                                <div class="item-info">
+                                    <h3>Glacier-Crusted Salmon</h3>
+                                    <p>Oven-baked salmon with a crisp herb crust, lemon butter, and roasted potatoes.</p>
+                                    <div class="item-meta">
+                                        <span>$27.99</span>
+                                        <span>780 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/whiteout_alfredo.jpg" alt="Whiteout Chicken Alfredo">
+                                <div class="item-info">
+                                    <h3>Whiteout Chicken Alfredo</h3>
+                                    <p>Creamy Alfredo pasta with grilled chicken, parmesan, and a rich garlic sauce.</p>
+                                    <div class="item-meta">
+                                        <span>$23.99</span>
+                                        <span>1050 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
@@ -1046,7 +2543,72 @@
                     <details class="food-category">
                         <summary>Desserts</summary>
                         <div class="food-grid">
-                            <button class="add-menu-item" onclick="managerAdd(this)">Add Menu Item</button>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/ice_shelf_cheesecake.jpg" alt="Ice Shelf Cheesecake">
+                                <div class="item-info">
+                                    <h3>Ice Shelf Cheesecake</h3>
+                                    <p>White chocolate cheesecake with a smooth creamy filling and a sweet raspberry swirl.</p>
+                                    <div class="item-meta">
+                                        <span>$12.99</span>
+                                        <span>520 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/blue_glacier_sundae.jpg" alt="Blue Glacier Sundae">
+                                <div class="item-info">
+                                    <h3>Blue Glacier Sundae</h3>
+                                    <p>Vanilla and blueberry ice cream topped with whipped cream and crunchy candy crystals.</p>
+                                    <div class="item-meta">
+                                        <span>$10.99</span>
+                                        <span>450 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/midnight_sun_lava_cake.jpg" alt="Midnight Sun Lava Cake">
+                                <div class="item-info">
+                                    <h3>Midnight Sun Lava Cake</h3>
+                                    <p>Warm chocolate cake with a molten center, served with a scoop of vanilla ice cream.</p>
+                                    <div class="item-meta">
+                                        <span>$13.99</span>
+                                        <span>620 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-item menu_items">
+                                <button class="removeThis" onclick="removeThis(this)">X</button>
+                                <img src="images/snowball_truffles.jpg" alt="Snowball Truffles">
+                                <div class="item-info">
+                                    <h3>Snowball Truffles</h3>
+                                    <p>White chocolate and coconut truffles dusted with powdered sugar.</p>
+                                    <div class="item-meta">
+                                        <span>$9.99</span>
+                                        <span>380 calories</span>
+                                    </div>
+                                    <div class="addQuantContainer">
+                                        <button class="addItem" type="button" onclick="addItem(this)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <button class="add-menu-item" onclick="managerAdd(this)" href="#add-item-form">Add Menu Item</button>
                             <button class="remove-menu-item" onclick="managerRemove()">Remove Menu Items</button>
                         </div>
 
