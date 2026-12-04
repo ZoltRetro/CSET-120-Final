@@ -68,7 +68,7 @@ body {
 
 .top-links a:hover,
 .top-links a.active {
-    color: var(--red-bright);
+
 }
 
 .top-links .cart-link {
@@ -381,22 +381,207 @@ body {
     height:60px;
     width:60px;
 }
-.profile-container {
+
+
+/* ACCOUNT PAGE */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-section {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 30px;
-    background: #151010;
-    border: 1px solid #8f101c;
-    border-radius: 15px;
-    color: #f5e6c8;
+    padding: 65px 20px 85px;
+    background: radial-gradient(
+        ellipse at center top,
+        #351014 0%,
+        #16090b 45%,
+        var(--black) 100%
+    );
+}
+
+/* HEADING */
+
+.account-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.account-heading h1 {
+    margin: 12px 0;
+    color: var(--cream);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 5vw, 52px);
+    font-weight: 500;
+}
+
+.account-subtitle {
+    color: var(--muted);
+    font-size: 20px;
+    font-style: italic;
+}
+
+.hero-rule {
+    width: 90px;
+    height: 3px;
+    margin: 25px auto 0;
+    background: var(--red-bright);
+}
+
+/* PROFILE CARD */
+
+.profile-container {
+    width: 430px;
+    max-width: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid #492027;
+    border-top: 3px solid var(--gold);
+    border-radius: 5px;
+    box-shadow: 0 15px 50px #0009;
+}
+
+/* PROFILE PICTURE */
+
+.profile-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-picture-wrapper {
+    width: 150px;
+    height: 150px;
+    padding: 5px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: #0d0a0a;
+    margin-bottom: 20px;
 }
 
 #profile-picture {
-    width: 120px;
-    height: 120px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #c9a44c;
-    margin-bottom: 15px;
+}
+
+/* IMAGE UPLOAD */
+
+#profile-upload {
+    display: none;
+}
+
+.upload-button {
+    padding: 10px 20px;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.upload-button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* DIVIDERS */
+
+.profile-divider {
+    width: 100%;
+    height: 1px;
+    margin: 30px 0;
+    background: #492027;
+}
+
+/* PROFILE INFORMATION */
+
+.profile-information {
+    width: 100%;
+    text-align: center;
+}
+
+.profile-label {
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.profile-information h2 {
+    color: var(--cream);
+    font-family: 'Cinzel', serif;
+    font-size: 27px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.role-label {
+    margin-top: 25px;
+}
+
+.role-display {
+    display: inline-block;
+    padding: 7px 20px;
+    background: #351014;
+    border: 1px solid #8f101c;
+    border-radius: 3px;
+    color: var(--red-bright);
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* LOG OUT */
+
+.account-actions {
+    width: 100%;
+}
+
+.log-out {
+    width: 100%;
+    padding: 14px;
+    background: var(--red);
+    border: 1px solid var(--red-bright);
+    border-radius: 3px;
+    color: var(--cream);
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.log-out:hover {
+    background: var(--red-bright);
+    box-shadow: 0 0 18px #b51f2c44;
+}
+
+.log-out:active {
+    transform: scale(.98);
+}
+
+/* BOTTOM TEXT */
+
+.account-note {
+    margin-top: 30px;
+    color: #766b64;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
 }

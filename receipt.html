@@ -3,54 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Receipt</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+    <title>Order Receipt | Běi Dōng Nán Xī Měishí</title>
     <link rel="stylesheet" href="receipt.css">
-    
+    <link rel="icon" type="image/png" href="images/logo.png">
 </head>
+
 <body>
 
+    <!-- NAVIGATION -->
+    <header class="topbar">
+
+        <a class="brand" href="index.html">
+            <img src="images/logo.png" alt="Restaurant Logo">
+            <span>Běi Dōng Nán Xī Měishí</span>
+        </a>
+
+        <nav class="top-links">
+            <a href="index.html">Menu</a>
+            <a class="cart-link" href="cart.html" onclick="cartBoi()">🛒</a>
+            <a href="login.html" class="login">Login</a>
+
+            <a href="account.html" class="account">
+                <img
+                    id="nav-profile-picture"
+                    src="images/default-profile.png"
+                    alt="Account"
+                >
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- RECEIPT -->
     <main class="receipt">
 
         <header class="receipt-header">
+
             <h1>ORDER CONFIRMED</h1>
+
             <p>Thank you for ordering with us!</p>
+
             <div class="receipt-check">✓</div>
+
         </header>
 
+
+        <!-- ORDER DETAILS -->
         <div class="receipt-details">
+
             <div>
                 <span>Order Number</span>
                 <strong id="receipt-order-number">Loading...</strong>
             </div>
+
             <div>
                 <span>Date</span>
                 <strong id="receipt-date">Loading...</strong>
             </div>
+
             <div>
                 <span>Order Type</span>
                 <strong id="receipt-type">Loading...</strong>
             </div>
+
             <div>
                 <span>Payment</span>
                 <strong id="receipt-payment">Loading...</strong>
             </div>
+
         </div>
 
+
         <div class="receipt-divider"></div>
 
+
+        <!-- ORDER ITEMS -->
         <h2>Your Items</h2>
-        <div id="receipt-items"></div>
+
+        <div id="receipt-items">
+            <!-- Javascript inserts receipt items here -->
+        </div>
+
 
         <div class="receipt-divider"></div>
 
+
+        <!-- FINAL TOTAL -->
         <h2 class="receipt-final-total">
-            Total <span id="receipt-total">$0.00</span>
+            <span>Total</span>
+            <span id="receipt-total">$0.00</span>
         </h2>
 
+
         <div class="receipt-divider"></div>
 
+
+        <!-- ORDER TRACKER -->
         <section class="order-tracker">
+
             <h2>Track Your Order</h2>
+
             <p id="order-stage">Order Received</p>
 
             <div class="progress-track">
@@ -68,15 +124,46 @@
                 <span>Almost Ready</span>
                 <span>Ready!</span>
             </div>
+
         </section>
 
+
+        <!-- RECEIPT FOOTER -->
         <footer class="receipt-footer">
+
             <p>We appreciate your business!</p>
-            <button onclick="window.print()">Print Receipt</button>
+
+            <button onclick="window.print()">
+                Print Receipt
+            </button>
+
             <a href="index.html">Return to Menu</a>
+
         </footer>
 
     </main>
-<script src="script.js" defer></script>
+
+
+    <!-- WEBSITE FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+            Běi Dōng Nán Xī Měishí
+        </div>
+
+        <div class="socials">
+            <a href="https://www.instagram.com/nba_youngboy/" class="link">Instagram</a>
+            <a href="https://www.facebook.com/river.christlight/" class="link">Facebook</a>
+            <a href="https://youtu.be/XIwy_5Vdw_o?si=v7Iv7uFFBnfd_QHn" class="link">YouTube</a>
+            <a href="https://www.google.com/search?q=home+depot" class="link">Google</a>
+        </div>
+
+        <p>© Běi Dōng Nán Xī Měishí</p>
+
+    </footer>
+
+
+    <script src="script.js" defer></script>
+
 </body>
 </html>

@@ -76,7 +76,6 @@ body {
 
 .top-links a:hover,
 .top-links a.active {
-    color: var(--red-bright);
 }
 
 .top-links .cart-link {

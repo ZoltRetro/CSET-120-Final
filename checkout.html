@@ -1,274 +1,355 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
-    <title>Checkout</title>
+
+    <title>Checkout | Běi Dōng Nán Xī Měishí</title>
     <link rel="stylesheet" href="checkout.css">
     <link rel="icon" type="image/png" href="images/logo.png">
 </head>
+
 <body>
-    <div class="linkContainer">
-        <div class="name">Běi Dōng Nán Xī Měishí </div>
-        <a class="active" href="index.html">Menu</a>
+
+    <!-- NAVIGATION -->
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <img src="images/logo.png" alt="Restaurant Logo">
+            <span>Běi Dōng Nán Xī Měishí</span>
+        </a>
+
+        <nav class="top-links">
+            <a href="index.html">Menu</a>
             <a class="cart-link" href="cart.html" onclick="cartBoi()">🛒</a>
             <a href="login.html" class="login">Login</a>
             <a href="account.html" class="account">
                 <img id="nav-profile-picture"
-                    src="images/default-profile.jpg"
+                    src="images/default-profile.png"
                     alt="Account">
             </a>
-    </div>
+        </nav>
+    </header>
 
-<div class="checkoutItems"></div>
 
-<div class="price-breakdown">
+    <!-- CHECKOUT PAGE -->
+    <main class="checkoutPage">
 
-    <div>
-        <span>Subtotal</span>
-        <span class="checkoutSubtotal">$0.00</span>
-    </div>
+        <h1 class="checkoutHeader">Checkout</h1>
 
-    <div>
-        <span>PA Sales Tax</span>
-        <span class="checkoutTax">$0.00</span>
-    </div>
-
-    <hr>
-            <div class="tip" id="tip">
-                <span>
-                    <button onclick="addTip(0.15)">15%</button>
-                    <button onclick="addTip(0.18)">18%</button>
-                    <button onclick="addTip(0.20)">20%</button>
-                    <button onclick="addTip(0)">No Tip</button>
-                </span>
-            </div>
-            <div class="custom-tip">
-                <label for="custom-tip">Custom Tip:</label>
-                <input type="number" id="custom-tip" placeholder="Enter tip amount" oninput="customTip()">
-            </div>
-
-    <div class="final-total">
-        <h2>Total</h2>
-        <h2 class="checkoutTotal">$0.00</h2>
-    </div>
-
-</div>
-
-<section class="payment-container">
-
-    <div class="payment-box">
-
-        <!-- ORDER FULFILLMENT -->
-
-        <h2 class="delivery-heading">Order Fulfillment</h2>
-
-        <select class="delivery-option"
-        id="delivery-option"
-        onchange="updateDeliveryOption()">
-
-    <option value="pickup">Pickup</option>
-    <option value="delivery">Delivery</option>
-
-</select>
-
-<p class="wait-time" id="wait-time">
-    Estimated Pickup Time: 30-45 minutes
-</p>
-
-<div id="delivery-fields" style="display: none;">
-
-    <h3>Delivery Information</h3>
-
-    <label for="delivery-name">Full Name</label>
-    <input type="text" id="delivery-name">
-
-    <label for="delivery-phone">Phone Number</label>
-    <input type="tel" id="delivery-phone">
-
-    <label for="delivery-address">Street Address</label>
-    <input type="text" id="delivery-address">
-    <div class="card-row">
-
-        <div>
-            <label for="delivery-city">City</label>
-            <input
-                type="text"
-                id="delivery-city"
-                placeholder="Lancaster"
-            >
+        <!-- ORDER ITEMS AND PRICE BREAKDOWN -->
+        <div class="section-heading">
+            <h2>Your Order</h2>
         </div>
 
-        <div>
-            <label for="delivery-zip">ZIP Code</label>
-            <input
-                type="text"
-                id="delivery-zip"
-                placeholder="17601"
-            >
-        </div>
+        <div class="checkoutLayout">
 
-    </div>
-</div>
+            <section class="orderSection">
 
-        <hr>
+                <div class="checkoutItems">
 
-        <!-- PAYMENT METHOD -->
+            </section>
 
-        <h2 class="delivery-heading">Choose Payment Method</h2>
 
-        <div class="payment-methods">
+            <aside class="price-breakdown">
 
-            <label class="payment-choice">
-                <input
-                    type="radio"
-                    name="payment-method"
-                    value="cash"
-                    checked
-                    onchange="showPaymentFields()"
-                >
-                <span>💵 Cash</span>
-            </label>
+                <div class="subtotalLabel">
+                    <span>ORDER SUMMARY</span>
+                    <span class="summaryLine"></span>
+                </div>
 
-            <label class="payment-choice">
-                <input
-                    type="radio"
-                    name="payment-method"
-                    value="card"
-                    onchange="showPaymentFields()"
-                >
-                <span>💳 Credit / Debit</span>
-            </label>
+                <div class="price-line">
+                    <span>Subtotal</span>
+                    <span class="checkoutSubtotal">$0.00</span>
+                </div>
 
-            <label class="payment-choice">
-                <input
-                    type="radio"
-                    name="payment-method"
-                    value="apple"
-                    onchange="showPaymentFields()"
-                >
-                <span>Apple Pay</span>
-            </label>
+                <div class="price-line">
+                    <span>PA Sales Tax</span>
+                    <span class="checkoutTax">$0.00</span>
+                </div>
+
+                <hr>
+
+                <div class="tip-section">
+
+                    <h3>Choose a Tip</h3>
+
+                    <div class="tip" id="tip">
+                        <button type="button" onclick="addTip(0.15)">15%</button>
+                        <button type="button" onclick="addTip(0.18)">18%</button>
+                        <button type="button" onclick="addTip(0.20)">20%</button>
+                        <button type="button" onclick="addTip(0)">No Tip</button>
+                    </div>
+
+                    <div class="custom-tip">
+                        <label for="custom-tip">Custom Tip ($)</label>
+                        <input
+                            type="number"
+                            id="custom-tip"
+                            placeholder="Enter tip amount"
+                            min="0"
+                            step="0.01"
+                            oninput="customTip()"
+                        >
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="final-total">
+                    <h2>Total</h2>
+                    <h2 class="checkoutTotal">$0.00</h2>
+                </div>
+
+            </aside>
 
         </div>
 
-        <!-- CARD INFORMATION -->
 
+        <!-- PAYMENT AND FULFILLMENT -->
+        <section class="payment-container">
 
-        <div id="card-fields" style="display: none;">
+            <div class="payment-box">
 
-            <label for="card-name">Name on Card</label>
-            <input type="text" id="card-name" placeholder="John Smith">
+                <!-- ORDER FULFILLMENT -->
+                <h2 class="delivery-heading">Order Fulfillment</h2>
 
-            <label for="card-number">Card Number</label>
-            <input type="text" id="card-number" placeholder="DEMO ONLY">
-
-            <div class="card-row">
-                <div>
-                    <label for="card-expiry">Expiration</label>
-                    <input type="text" id="card-expiry" placeholder="MM/YY">
-                </div>
-
-                <div>
-                    <label for="card-cvv">CVV</label>
-                    <input type="text" id="card-cvv" placeholder="DEMO">
-                </div>
-            </div>
-
-            <p class="demo-notice">
-                Demonstration only. Do not enter real card information.
-            </p>
-
-            <button type="button" onclick="submitDemoOrder('card')">
-                Place Card Order
-            </button>
-
-        </div>
-
-        <!-- APPLE PAY -->
-
-        <div id="apple-fields" style="display: none;">
-
-            <div class="apple-pay-display">
-
-                <div class="apple-pay-logo">
-                    <span>Pay</span>
-                </div>
-
-                <h3>Apple Pay</h3>
-
-                <p>Fast, easy, and secure checkout.</p>
-
-                <div class="apple-order-total">
-                    <span>Amount to Pay</span>
-                    <strong class="checkoutTotal">$0.00</strong>
-                </div>
-
-                <button
-                    type="button"
-                    class="apple-pay-button"
-                    onclick="applePayDemo()"
+                <select
+                    class="delivery-option"
+                    id="delivery-option"
+                    onchange="updateDeliveryOption()"
                 >
-                    <span>Confirm with Apple Pay</span>
-                </button>
+                    <option value="pickup">Pickup</option>
+                    <option value="delivery">Delivery</option>
+                </select>
 
-                <p class="apple-disclaimer">
-                    Demonstration only. No actual Apple Pay transaction will occur.
+                <p class="wait-time" id="wait-time">
+                    Estimated Pickup Time: 30-45 minutes
                 </p>
 
+
+                <!-- DELIVERY INFORMATION -->
+                <div id="delivery-fields" style="display: none;">
+
+                    <h3>Delivery Information</h3>
+
+                    <label for="delivery-name">Full Name</label>
+                    <input type="text" id="delivery-name">
+
+                    <label for="delivery-phone">Phone Number</label>
+                    <input type="tel" id="delivery-phone">
+
+                    <label for="delivery-address">Street Address</label>
+                    <input type="text" id="delivery-address">
+
+                    <div class="card-row">
+
+                        <div>
+                            <label for="delivery-city">City</label>
+                            <input
+                                type="text"
+                                id="delivery-city"
+                                placeholder="Lancaster"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="delivery-zip">ZIP Code</label>
+                            <input
+                                type="text"
+                                id="delivery-zip"
+                                placeholder="17601"
+                            >
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- PAYMENT METHOD -->
+                <h2 class="delivery-heading">Choose Payment Method</h2>
+
+                <div class="payment-methods">
+
+                    <label class="payment-choice">
+                        <input
+                            type="radio"
+                            name="payment-method"
+                            value="cash"
+                            checked
+                            onchange="showPaymentFields()"
+                        >
+                        <span>💵 Cash</span>
+                    </label>
+
+                    <label class="payment-choice">
+                        <input
+                            type="radio"
+                            name="payment-method"
+                            value="card"
+                            onchange="showPaymentFields()"
+                        >
+                        <span>💳 Credit / Debit</span>
+                    </label>
+
+                    <label class="payment-choice">
+                        <input
+                            type="radio"
+                            name="payment-method"
+                            value="apple"
+                            onchange="showPaymentFields()"
+                        >
+                        <span>Apple Pay</span>
+                    </label>
+
+                </div>
+
+
+                <!-- CARD INFORMATION -->
+                <div id="card-fields" style="display: none;">
+
+                    <h3 class="payment-subheading">Card Information</h3>
+
+                    <label for="card-name">Name on Card</label>
+                    <input type="text" id="card-name" placeholder="John Smith">
+
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" placeholder="DEMO ONLY">
+
+                    <div class="card-row">
+
+                        <div>
+                            <label for="card-expiry">Expiration</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY">
+                        </div>
+
+                        <div>
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" placeholder="DEMO">
+                        </div>
+
+                    </div>
+
+                    <p class="demo-notice">
+                        Demonstration only. Do not enter real card information.
+                    </p>
+
+                    <button type="button" onclick="submitDemoOrder('card')">
+                        Place Card Order
+                    </button>
+
+                </div>
+
+
+                <!-- APPLE PAY -->
+                <div id="apple-fields" style="display: none;">
+
+                    <div class="apple-pay-display">
+
+                        <div class="apple-pay-logo">
+                            <span>Pay</span>
+                        </div>
+
+                        <h3>Apple Pay</h3>
+
+                        <p>Fast, easy, and secure checkout.</p>
+
+                        <div class="apple-order-total">
+                            <span>Amount to Pay</span>
+                            <strong class="checkoutTotal">$0.00</strong>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="apple-pay-button"
+                            onclick="applePayDemo()"
+                        >
+                            <span>Confirm with Apple Pay</span>
+                        </button>
+
+                        <p class="apple-disclaimer">
+                            Demonstration only. No actual Apple Pay transaction will occur.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CASH PAYMENT -->
+                <div id="cash-fields">
+
+                    <h3 class="payment-subheading">Cash Payment</h3>
+
+                    <p class="cash-notice">
+                        How much cash will you be paying with?
+                    </p>
+
+                    <div class="cash-quick-options">
+
+                        <button type="button" onclick="setCashAmount(20)">$20</button>
+                        <button type="button" onclick="setCashAmount(50)">$50</button>
+                        <button type="button" onclick="setCashAmount(100)">$100</button>
+                        <button type="button" onclick="setCashExact()">Exact Amount</button>
+
+                    </div>
+
+                    <label for="cash-amount">Cash Amount ($)</label>
+
+                    <input
+                        type="number"
+                        id="cash-amount"
+                        placeholder="Enter amount"
+                        min="0"
+                        step="0.01"
+                        oninput="calculateChange()"
+                    >
+
+                    <div class="cash-change">
+                        <span>Change Due:</span>
+                        <strong id="cash-change">$0.00</strong>
+                    </div>
+
+                    <p id="cash-error" class="cash-error"></p>
+
+                    <button type="button" onclick="submitDemoOrder('cash')">
+                        Place Cash Order
+                    </button>
+
+                </div>
+
             </div>
 
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">Běi Dōng Nán Xī Měishí</div>
+
+        <div class="socials">
+            <a href="https://www.instagram.com/nba_youngboy/" class="link">Instagram</a>
+            <a href="https://www.facebook.com/river.christlight/" class="link">Facebook</a>
+            <a href="https://youtu.be/XIwy_5Vdw_o?si=v7Iv7uFFBnfd_QHn" class="link">YouTube</a>
+            <a href="https://www.google.com/search?q=home+depot" class="link">Google</a>
         </div>
 
-        <!-- CASH PAYMENT -->
+        <p>© Běi Dōng Nán Xī Měishí</p>
 
-        <div id="cash-fields">
+    </footer>
 
-            <h3 class="payment-subheading">Cash Payment</h3>
 
-            <p class="cash-notice">
-                How much cash will you be paying with?
-            </p>
+    <script src="script.js" defer></script>
 
-            <div class="cash-quick-options">
-
-                <button type="button" onclick="setCashAmount(20)">$20</button>
-                <button type="button" onclick="setCashAmount(50)">$50</button>
-                <button type="button" onclick="setCashAmount(100)">$100</button>
-                <button type="button" onclick="setCashExact()">Exact Amount</button>
-
-            </div>
-
-            <label for="cash-amount">Cash Amount ($)</label>
-
-            <input
-                type="number"
-                id="cash-amount"
-                placeholder="Enter amount"
-                min="0"
-                step="0.01"
-                oninput="calculateChange()"
-            >
-
-            <div class="cash-change">
-                <span>Change Due:</span>
-                <strong id="cash-change">$0.00</strong>
-            </div>
-        
-            <p id="cash-error" class="cash-error"></p>
-
-            <button type="button" onclick="submitDemoOrder('cash')">
-                Place Cash Order
-            </button>
-
-        </div> <!-- End cash-fields -->
-
-    </div> <!-- End payment-box -->
-
-</section> <!-- End payment-container -->
-
-    
-    <script src="script.js"></script>
 </body>
 </html>

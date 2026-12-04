@@ -81,6 +81,45 @@ body {
 
 /* LOGIN SECTION */
 
+/* LOGIN TYPE SELECTOR */
+
+.login-button-box {
+    display: flex;
+    justify-content: center;
+    width: 430px;
+    max-width: 100%;
+    margin-bottom: 25px;
+    padding: 5px;
+    background: #0d0a0a;
+    border: 1px solid #492027;
+    border-radius: 4px;
+}
+
+.login-button-box button {
+    flex: 1;
+    padding: 13px 15px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.login-button-box button:hover {
+    color: var(--gold);
+}
+
+.login-button-box button.active {
+    background: var(--red);
+    color: var(--cream);
+    box-shadow: 0 0 12px #b51f2c33;
+    border-radius: 3px;
+}
+
 /* BOTH LOGIN SECTIONS */
 
 .login-section,
@@ -121,9 +160,9 @@ body {
 
 /* Both form containers */
 .form-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    width: 430px;
+    max-width: 100%;
+    margin: 0 auto;
 }
 
 /* Both forms */
@@ -394,4 +433,11 @@ body {
     margin-bottom: 15px;
 }
 
-/* keep at bottom section */
+.login-content {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+}

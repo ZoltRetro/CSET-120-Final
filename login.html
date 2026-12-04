@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,17 +31,6 @@
         </nav>
     </header>
     <main class="login-section">
-
-    <!-- LOGIN SELECTION BUTTONS -->
-    <div class="login-button-box">
-        <button class="customer-button" onclick="loginDisplay('customer')">
-            Customer Login
-        </button>
-
-        <button class="manager-button" onclick="loginDisplay('manager')">
-            Manager Login
-        </button>
-    </div>
 
     <!-- CUSTOMER LOGIN -->
     <section id="customer-login" class="login-content">
@@ -119,6 +107,16 @@
 
         </div>
     </section>
+
+    <div class="login-button-box">
+        <button class="customer-button active" onclick="loginDisplay('customer')">
+            Customer
+        </button>
+
+        <button class="manager-button" onclick="loginDisplay('manager')">
+            Manager
+        </button>
+    </div>
 
 </main>
 
