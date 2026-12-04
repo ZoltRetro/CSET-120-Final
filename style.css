@@ -547,8 +547,7 @@ body {
     transition: transform .25s ease, background .25s ease;
 }
 
-.food-category > summary:hover,
-.food-category[open] > summary {
+.food-category > summary:hover {
     background: var(--panel-light);
     color: var(--red-bright);
 }
