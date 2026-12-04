@@ -66,6 +66,11 @@
                 </div>
 
                 <div class="price-line">
+                    <span>Tip</span>
+                    <span class="checkoutTip">$0.00</span>
+                </div>
+
+                <div class="price-line">
                     <span>PA Sales Tax</span>
                     <span class="checkoutTax">$0.00</span>
                 </div>
@@ -76,24 +81,14 @@
 
                     <h3>Choose a Tip</h3>
 
-                    <div class="tip" id="tip">
-                        <button type="button" onclick="addTip(0.15)">15%</button>
-                        <button type="button" onclick="addTip(0.18)">18%</button>
-                        <button type="button" onclick="addTip(0.20)">20%</button>
-                        <button type="button" onclick="addTip(0)">No Tip</button>
-                    </div>
+                <div class="tip" id="tip">
+                    <button type="button" onclick="addTip(0.15, this)">15%</button>
+                    <button type="button" onclick="addTip(0.18, this)">18%</button>
+                    <button type="button" onclick="addTip(0.20, this)">20%</button>
+                    <button type="button" onclick="addTip(0, this)">No Tip</button>
+                </div>
 
-                    <div class="custom-tip">
-                        <label for="custom-tip">Custom Tip ($)</label>
-                        <input
-                            type="number"
-                            id="custom-tip"
-                            placeholder="Enter tip amount"
-                            min="0"
-                            step="0.01"
-                            oninput="customTip()"
-                        >
-                    </div>
+                <input type="number" id="custom-tip" placeholder="Custom tip ($)" min="0" step="0.01"oninput="customTip()">
 
                 </div>
 
