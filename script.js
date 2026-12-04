@@ -1071,3 +1071,81 @@ function setupAccountInfo() {
         roleDisplay.textContent = "Not Logged In";
     }
 }
+
+let selectedTip = 0;
+let tipAmount = 0;
+
+// Percentage tip buttons
+function addTip(percentage) {
+    selectedTip = percentage;
+
+    const subtotal = getSubtotal();
+
+    tipAmount = subtotal * percentage;
+
+    // Highlight selected button
+    document.querySelectorAll("#tip button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const buttons = document.querySelectorAll("#tip button");
+    const selectedButton = [...buttons].find(button => {
+        return button.getAttribute("onclick") === `addTip(${percentage})`;
+    });
+
+    if (selectedButton) {
+        selectedButton.classList.add("active");
+    }
+
+    // Clear custom tip
+    document.getElementById("custom-tip").value = "";
+
+    updateCheckoutTotal();
+}
+
+
+// Custom dollar tip
+function customTip() {
+    const customValue = parseFloat(
+        document.getElementById("custom-tip").value
+    );
+
+    tipAmount = Math.max(0, customValue || 0);
+
+    // Remove percentage selection
+    selectedTip = 0;
+
+    document.querySelectorAll("#tip button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    updateCheckoutTotal();
+}
+
+
+// Get subtotal from checkout display
+function getSubtotal() {
+    const subtotalText = document.querySelector(".checkoutSubtotal").textContent;
+
+    return parseFloat(subtotalText.replace("$", "")) || 0;
+}
+
+
+// Update all displayed totals
+function updateCheckoutTotal() {
+    const subtotal = getSubtotal();
+
+    const taxText = document.querySelector(".checkoutTax").textContent;
+    const tax = parseFloat(taxText.replace("$", "")) || 0;
+
+    const total = subtotal + tax + tipAmount;
+
+    document.querySelectorAll(".checkoutTotal").forEach(element => {
+        element.textContent = "$" + total.toFixed(2);
+    });
+
+    // Update cash change if the cash field exists
+    if (document.getElementById("cash-amount")) {
+        calculateChange();
+    }
+}
