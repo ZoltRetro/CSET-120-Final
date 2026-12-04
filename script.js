@@ -487,7 +487,7 @@ function submitMenuItem() {
             description,
             price,
             calories,
-            image: "",
+            image: event.target.result,
             category
         };
 
@@ -497,7 +497,13 @@ function submitMenuItem() {
 
         displaySingleMenuItem(newItem, selectedFoodGrid);
 
-        document.getElementById("add-item-form").reset();
+        document.querySelectorAll("#add-item-form input, #add-item-form textarea").forEach(field => {
+            if (field.type === "file") {
+                field.value = "";
+            } else {
+                field.value = "";
+            }
+        });
 
         closeAddForm();
 
