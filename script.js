@@ -625,11 +625,13 @@ function setupProfilePicture() {
 
 /* -------------------- CHECKOUT DISPLAY -------------------- */
 
+let selectedTip = 0;
+let tipAmount = 0;
 
 function checkoutBoi() {
     const itemContainer = document.querySelector(".checkoutItems");
     const subtotalDisplay = document.querySelector(".checkoutSubtotal");
-    document.querySelector(".checkoutTip").textContent = money(tipAmount);
+    const tipDisplay = document.querySelector(".checkoutTip");
     const taxDisplay = document.querySelector(".checkoutTax");
 
     if (!itemContainer || !subtotalDisplay || !tipDisplay || !taxDisplay) return;
@@ -646,6 +648,7 @@ function checkoutBoi() {
             const price = Number(item.price);
             const quantity = Number(item.quantity);
             const itemTotal = price * quantity;
+
             subtotal += itemTotal;
 
             const card = document.createElement("div");
@@ -681,25 +684,25 @@ function checkoutBoi() {
 
     const tax = subtotal * 0.06;
 
-    const selectedTip = document.querySelector('input[name="tip"]:checked');
-    const tipPercent = selectedTip ? Number(selectedTip.value) : 0;
+    // Recalculate percentage tips if the subtotal changes
+    if (selectedTip > 0) {
+        tipAmount = subtotal * selectedTip;
+    }
 
-    const tip = subtotal * (tipPercent / 100);
     const total = subtotal + tax + tipAmount;
 
     subtotalDisplay.textContent = money(subtotal);
     taxDisplay.textContent = money(tax);
-    tipDisplay.textContent = money(tip);
+    tipDisplay.textContent = money(tipAmount);
 
     document.querySelectorAll(".checkoutTotal").forEach(element => {
         element.textContent = money(total);
     });
 }
 
+
 // Update total whenever tip selection changes
-document.querySelectorAll('input[name="tip"]').forEach(input => {
-    input.addEventListener("change", checkoutBoi);
-});
+
 
 
 /* -------------------- DELIVERY INFORMATION -------------------- */
@@ -1095,56 +1098,28 @@ function setupAccountInfo() {
     }
 }
 
+/* -------------------- Tip Functions -------------------- */
 
-let selectedTip = 0;
-let tipAmount = 0;
-
-function addTip(percentage, button) {
-    selectedTip = percentage;
-
-    const subtotal = getSubtotal();
-    tipAmount = subtotal * percentage;
-
-    document.querySelectorAll("#tip button").forEach(btn => {
-        btn.classList.remove("active");
-    });
-
-    if (button) {
-        button.classList.add("active");
-    }
-
-    document.getElementById("custom-tip").value = "";
-
-    updateCheckoutTotal();
-}
-
-function customTip() {
-    const customValue = Number(
-        document.getElementById("custom-tip").value
-    );
-
-    tipAmount = Math.max(0, customValue || 0);
-    selectedTip = 0;
-
-    document.querySelectorAll("#tip button").forEach(button => {
-        button.classList.remove("active");
-    });
-
-    updateCheckoutTotal();
-}
 
 function getSubtotal() {
-    return getCartSubtotal();
+    const subtotalElement = document.querySelector(".checkoutSubtotal");
+
+    if (!subtotalElement) return 0;
+
+    return Number(subtotalElement.textContent.replace("$", "")) || 0;
 }
 
 function updateCheckoutTotal() {
     const subtotal = getSubtotal();
-    const tax = subtotal * 0.06;
+    const taxElement = document.querySelector(".checkoutTax");
+    const tipDisplay = document.querySelector(".checkoutTip");
+
+    if (!taxElement || !tipDisplay) return;
+
+    const tax = Number(taxElement.textContent.replace("$", "")) || 0;
     const total = subtotal + tax + tipAmount;
 
-    document.querySelector(".checkoutSubtotal").textContent = money(subtotal);
-    document.querySelector(".checkoutTax").textContent = money(tax);
-    document.querySelector(".checkoutTip").textContent = money(tipAmount);
+    tipDisplay.textContent = money(tipAmount);
 
     document.querySelectorAll(".checkoutTotal").forEach(element => {
         element.textContent = money(total);
@@ -1155,31 +1130,33 @@ function updateCheckoutTotal() {
     }
 }
 
+function addTip(percentage, button) {
+    selectedTip = percentage;
 
+    tipAmount = getSubtotal() * percentage;
 
-// Get subtotal from checkout display
-function getSubtotal() {
-    const subtotalText = document.querySelector(".checkoutSubtotal").textContent;
+    document.getElementById("custom-tip").value = "";
 
-    return parseFloat(subtotalText.replace("$", "")) || 0;
-}
-
-
-// Update all displayed totals
-function updateCheckoutTotal() {
-    const subtotal = getSubtotal();
-
-    const taxText = document.querySelector(".checkoutTax").textContent;
-    const tax = parseFloat(taxText.replace("$", "")) || 0;
-
-    const total = subtotal + tax + tipAmount;
-
-    document.querySelectorAll(".checkoutTotal").forEach(element => {
-        element.textContent = "$" + total.toFixed(2);
+    document.querySelectorAll("#tip button").forEach(btn => {
+        btn.classList.remove("active");
     });
 
-    // Update cash change if the cash field exists
-    if (document.getElementById("cash-amount")) {
-        calculateChange();
-    }
+    if (button) button.classList.add("active");
+
+    updateCheckoutTotal();
+}
+
+function customTip() {
+    const input = document.getElementById("custom-tip");
+
+    tipAmount = Math.max(0, Number(input.value) || 0);
+    selectedTip = 0;
+
+    document.querySelectorAll("#tip button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    updateCheckoutTotal();
+
+    console.log("Custom tip:", tipAmount);
 }
