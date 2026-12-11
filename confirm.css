@@ -73,3 +73,19 @@ body {
 .top-links .cart-link {
     font-size: 25px;
 }
+
+.top-links .login {
+    padding: 10px 20px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    transition: all .25s ease;
+}
+
+.top-links .login:hover {
+    background: var(--red);
+    border-color: var(--red-bright);
+    color: var(--cream);
+    box-shadow: 0 0 12px #8f101c80;
+}
