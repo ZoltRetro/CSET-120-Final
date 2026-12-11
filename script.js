@@ -936,7 +936,11 @@ function displayReceipt() {
         if (element) element.textContent = value;
     };
 
-    setText("receipt-order-number", order.orderNumber || "N/A");
+    const username = localStorage.getItem("currentUsername") ||
+                 sessionStorage.getItem("currentUsername") ||
+                 "Guest";
+
+    setText("receipt-order-number", username);
     setText("receipt-date", new Date(order.startTime).toLocaleString());
     setText("receipt-type", (order.orderType || "pickup").toUpperCase());
     setText("receipt-payment", (order.paymentMethod || "N/A").toUpperCase());
