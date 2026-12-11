@@ -32,6 +32,7 @@ function getCheckoutTotal() {
     return getCartSubtotal() * 1.06;
 }
 
+
 /* -------------------- ACCOUNT DATA -------------------- */
 
 // Demo-only account storage. Do not use localStorage for real passwords.
@@ -41,7 +42,7 @@ let passwords = readArray("passwords");
 const manager = {
     username: "BigBoy67",
     badge: "00000001",
-    password: "TheMan67!"
+    password: "cock"
 };
 
 /* -------------------- CUSTOMER SIGNUP / LOGIN -------------------- */
@@ -96,6 +97,7 @@ function setupAccountForms() {
 
             if (userIndex !== -1 && passwords[userIndex] === password) {
                 sessionStorage.setItem("customerLoggedIn", "true");
+                sessionStorage.setItem("currentUsername", username);
                 alert("Successfully logged in!");
                 window.location.href = "index.html";
             } else {
@@ -120,6 +122,7 @@ function setupAccountForms() {
                 badge === manager.badge
             ) {
                 sessionStorage.setItem("managerLoggedIn", "true");
+                sessionStorage.setItem("currentUsername", username);
                 alert("Successfully logged in!");
                 window.location.href = "index.html";
                 return;
@@ -139,6 +142,7 @@ function setupAccountForms() {
 function managerLogOut() {
     sessionStorage.removeItem("managerLoggedIn");
     sessionStorage.removeItem("customerLoggedIn");
+    sessionStorage.removeItem("currentUsername");
     alert("Successfully logged out!");
     window.location.href = "index.html";
 }
@@ -487,7 +491,7 @@ function submitMenuItem() {
             description,
             price,
             calories,
-            image: "",
+            image: event.target.result,
             category
         };
 
@@ -497,7 +501,13 @@ function submitMenuItem() {
 
         displaySingleMenuItem(newItem, selectedFoodGrid);
 
-        document.getElementById("add-item-form").reset();
+        document.querySelectorAll("#add-item-form input, #add-item-form textarea").forEach(field => {
+            if (field.type === "file") {
+                field.value = "";
+            } else {
+                field.value = "";
+            }
+        });
 
         closeAddForm();
 
@@ -615,12 +625,16 @@ function setupProfilePicture() {
 
 /* -------------------- CHECKOUT DISPLAY -------------------- */
 
+let selectedTip = 0;
+let tipAmount = 0;
+
 function checkoutBoi() {
     const itemContainer = document.querySelector(".checkoutItems");
     const subtotalDisplay = document.querySelector(".checkoutSubtotal");
+    const tipDisplay = document.querySelector(".checkoutTip");
     const taxDisplay = document.querySelector(".checkoutTax");
 
-    if (!itemContainer || !subtotalDisplay || !taxDisplay) return;
+    if (!itemContainer || !subtotalDisplay || !tipDisplay || !taxDisplay) return;
 
     const cart = getCart();
     itemContainer.innerHTML = "";
@@ -634,6 +648,7 @@ function checkoutBoi() {
             const price = Number(item.price);
             const quantity = Number(item.quantity);
             const itemTotal = price * quantity;
+
             subtotal += itemTotal;
 
             const card = document.createElement("div");
@@ -668,15 +683,27 @@ function checkoutBoi() {
     }
 
     const tax = subtotal * 0.06;
-    const total = subtotal + tax;
+
+    // Recalculate percentage tips if the subtotal changes
+    if (selectedTip > 0) {
+        tipAmount = subtotal * selectedTip;
+    }
+
+    const total = subtotal + tax + tipAmount;
 
     subtotalDisplay.textContent = money(subtotal);
     taxDisplay.textContent = money(tax);
+    tipDisplay.textContent = money(tipAmount);
 
     document.querySelectorAll(".checkoutTotal").forEach(element => {
         element.textContent = money(total);
     });
 }
+
+
+// Update total whenever tip selection changes
+
+
 
 /* -------------------- DELIVERY INFORMATION -------------------- */
 
@@ -812,7 +839,8 @@ function submitDemoOrder(paymentMethod) {
         0
     );
     const tax = subtotal * 0.06;
-    const total = subtotal + tax;
+    const total = subtotal + tax + tipAmount;
+
 
     if (paymentMethod.toLowerCase() === "cash") {
         const cashInput = document.getElementById("cash-amount");
@@ -855,6 +883,7 @@ function submitDemoOrder(paymentMethod) {
         items: cart,
         subtotal: subtotal,
         tax: tax,
+        tip: tipAmount,
         total: total
     };
 
@@ -874,7 +903,7 @@ function applePayDemo() {
 
     if (!validateDeliveryInfo()) return;
 
-    const total = getCheckoutTotal();
+    const total = getCheckoutTotal() + tipAmount;
 
     if (!confirm(
         `Apple Pay demonstration\n\nRestaurant order\nTotal: ${money(total)}\n\nConfirm this demonstration order?`
@@ -999,6 +1028,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setupAccountForms();
     updateNavigation();
     setupProfilePicture();
+    setupAccountInfo();
 
     cartBoi();
     checkoutBoi();
@@ -1041,584 +1071,92 @@ window.submitDemoOrder = submitDemoOrder;
 window.applePayDemo = applePayDemo;
 
 
+/* -------------------- ACCOUNT INFORMATION -------------------- */
 
-/* STORAGE HELPERS */
-function readArray(key) {
-    try {
-        const value = JSON.parse(localStorage.getItem(key));
-        return Array.isArray(value) ? value : [];
-    } catch {
-        return [];
-    }
-}
-function getCart() { return readArray("cart"); }
-function saveCart(cart) { localStorage.setItem("cart", JSON.stringify(cart)); }
-function money(value) { return `$${Number(value || 0).toFixed(2)}`; }
-function getCartSubtotal() {
-    return getCart().reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
-}
-function getCheckoutTotal() { return getCartSubtotal() * 1.06; }
+function setupAccountInfo() {
+    const usernameDisplay = document.getElementById("profile-username");
+    const roleDisplay = document.getElementById("profile-role");
 
-/* SIGNUP AND LOGIN */
-function setupAccountForms() {
-    const signupForm = document.getElementById("signup-form");
-    if (signupForm) {
-        signupForm.addEventListener("submit", event => {
-            event.preventDefault();
-            const username = document.getElementById("signup-username").value.trim();
-            const password = document.getElementById("signup-password").value;
-            if (!username || !password) return alert("Please enter a username and password.");
+    if (!usernameDisplay || !roleDisplay) return;
 
-            usernames = readArray("usernames");
-            passwords = readArray("passwords");
-            if (usernames.includes(username)) return alert("Username already exists!");
+    const username = sessionStorage.getItem("currentUsername");
 
-            usernames.push(username);
-            passwords.push(password);
-            localStorage.setItem("usernames", JSON.stringify(usernames));
-            localStorage.setItem("passwords", JSON.stringify(passwords));
-            alert("Account created successfully!");
-            signupForm.reset();
-        });
-    }
+    const managerLoggedIn =
+        sessionStorage.getItem("managerLoggedIn") === "true";
 
-    const customerForm = document.getElementById("customer-login");
-    if (customerForm) {
-        customerForm.addEventListener("submit", event => {
-            event.preventDefault();
-            const username = document.getElementById("login-username").value;
-            const password = document.getElementById("login-password").value;
-            usernames = readArray("usernames");
-            passwords = readArray("passwords");
-            const index = usernames.indexOf(username);
+    const customerLoggedIn =
+        sessionStorage.getItem("customerLoggedIn") === "true";
 
-            if (index !== -1 && passwords[index] === password) {
-                sessionStorage.setItem("customerLoggedIn", "true");
-                alert("Successfully logged in!");
-                window.location.href = "index.html";
-            } else {
-                alert("Invalid username or password!");
-            }
-        });
-    }
+    usernameDisplay.textContent = username || "Unknown User";
 
-    const managerForm = document.getElementById("manager-login");
-    if (managerForm) {
-        managerForm.addEventListener("submit", event => {
-            event.preventDefault();
-            const username = document.getElementById("manager-login-username").value;
-            const password = document.getElementById("manager-login-password").value;
-            const badge = document.getElementById("manager-login-badge").value;
-
-            if (username === manager.username && password === manager.password && badge === manager.badge) {
-                sessionStorage.setItem("managerLoggedIn", "true");
-                alert("Successfully logged in!");
-                window.location.href = "index.html";
-            } else if (username !== manager.username) {
-                alert("Incorrect username!");
-            } else if (password !== manager.password) {
-                alert("Incorrect password!");
-            } else {
-                alert("Incorrect badge number!");
-            }
-        });
-    }
-}
-
-function managerLogOut() {
-    sessionStorage.removeItem("managerLoggedIn");
-    sessionStorage.removeItem("customerLoggedIn");
-    alert("Successfully logged out!");
-    window.location.href = "index.html";
-}
-
-function loginDisplay(type) {
-    const customer = document.getElementById("customer-login");
-    const managerSection = document.getElementById("manager-login");
-    if (!customer || !managerSection) return;
-    customer.style.display = type === "customer" ? "block" : "none";
-    managerSection.style.display = type === "manager" ? "block" : "none";
-}
-
-function updateNavigation() {
-    const account = document.querySelector(".account");
-    const login = document.querySelector(".login");
-    if (!account || !login) return;
-
-    const managerIn = sessionStorage.getItem("managerLoggedIn") === "true";
-    const customerIn = sessionStorage.getItem("customerLoggedIn") === "true";
-    account.style.display = managerIn || customerIn ? "block" : "none";
-    login.style.display = managerIn || customerIn ? "none" : "block";
-
-    document.querySelectorAll(".add-menu-item, .remove-menu-item").forEach(button => {
-        button.style.display = managerIn ? "block" : "none";
-    });
-}
-
-/* MENU QUANTITY AND CART */
-function addItem(button) {
-    const menuItem = button.closest(".menu-item");
-    if (menuItem) changeQuantity(menuItem, 1);
-}
-function increaseItem(button) {
-    const menuItem = button.closest(".menu-item");
-    if (!menuItem) return;
-    const name = menuItem.querySelector("h3").textContent.trim();
-    const existing = getCart().find(item => item.name === name);
-    changeQuantity(menuItem, (existing.quantity || 0) + 1);
-}
-function subtractItem(button) {
-    const menuItem = button.closest(".menu-item");
-    if (!menuItem) return;
-    const name = menuItem.querySelector("h3").textContent.trim();
-    const existing = getCart().find(item => item.name === name);
-    if (existing) changeQuantity(menuItem, existing.quantity - 1);
-}
-function changeQuantity(menuItem, newQuantity) {
-    const name = menuItem.querySelector("h3").textContent.trim();
-    const priceText = menuItem.querySelector(".item-meta span").textContent || "0";
-    const price = parseFloat(priceText.replace(/[^0-9.]/g, "")) || 0;
-    const image = menuItem.querySelector("img").src || "";
-    let cart = getCart();
-    const existing = cart.find(item => item.name === name);
-
-    if (newQuantity <= 0) {
-        cart = cart.filter(item => item.name !== name);
-    } else if (existing) {
-        existing.quantity = newQuantity;
-        existing.image = image;
+    if (managerLoggedIn) {
+        roleDisplay.textContent = "Manager";
+    } else if (customerLoggedIn) {
+        roleDisplay.textContent = "Customer";
     } else {
-        cart.push({ name, price, quantity: newQuantity, image });
+        roleDisplay.textContent = "Not Logged In";
     }
-    saveCart(cart);
-    updateMenuQuantities();
-}
-function updateMenuQuantities() {
-    const cart = getCart();
-    document.querySelectorAll(".menu-item, .menu_items").forEach(menuItem => {
-        const name = menuItem.querySelector("h3").textContent.trim();
-        const item = cart.find(entry => entry.name === name);
-        const container = menuItem.querySelector(".addQuantContainer");
-        if (!container || !name) return;
-
-        container.innerHTML = item && item.quantity > 0
-            ? `<button class="subtractItem" onclick="subtractItem(this)">−</button>
-               <div class="quantity">${item.quantity}</div>
-               <button class="addItem" onclick="increaseItem(this)">+</button>`
-            : `<button class="addItem" onclick="addItem(this)">+</button>`;
-    });
-}
-function checkout() {
-    if (sessionStorage.getItem("customerLoggedIn") !== "true") {
-        alert("Please log in before checking out!");
-        window.location.href = "login.html";
-        return;
-    }
-    if (getCart().length === 0) {
-        if (confirm("Your cart is empty. Would you like to add some items?")) {
-            window.location.href = "index.html";
-        }
-        return;
-    }
-    window.location.href = "checkout.html";
 }
 
-/* CART PAGE */
-function increaseCartItem(name) {
-    const cart = getCart();
-    const item = cart.find(entry => entry.name === name);
-    if (item) item.quantity++;
-    saveCart(cart);
-    cartBoi();
-}
-function decreaseCartItem(name) {
-    let cart = getCart();
-    const item = cart.find(entry => entry.name === name);
-    if (item) {
-        item.quantity--;
-        if (item.quantity <= 0) cart = cart.filter(entry => entry.name !== name);
-    }
-    saveCart(cart);
-    cartBoi();
-}
-function removeCartItem(name) {
-    saveCart(getCart().filter(item => item.name !== name));
-    cartBoi();
-}
-function cartBoi() {
-    const container = document.querySelector(".cartContainer");
-    const subtotalDisplay = document.querySelector(".subtotal");
-    if (!container || !subtotalDisplay) return;
+/* -------------------- Tip Functions -------------------- */
 
-    container.innerHTML = "";
-    let subtotal = 0;
-    getCart().forEach(item => {
-        const row = document.createElement("div");
-        row.className = "cart-item";
 
-        const imageBox = document.createElement("div");
-        imageBox.className = "cart-image";
-        if (item.image) {
-            const image = document.createElement("img");
-            image.src = item.image;
-            image.alt = item.name;
-            imageBox.appendChild(image);
-        } else {
-            imageBox.textContent = "No Image";
-        }
+function getSubtotal() {
+    const subtotalElement = document.querySelector(".checkoutSubtotal");
 
-        const info = document.createElement("div");
-        info.className = "cart-item-info";
-        const name = document.createElement("h3");
-        name.textContent = item.name;
-        const price = document.createElement("p");
-        const itemTotal = Number(item.price) * Number(item.quantity);
-        price.textContent = money(itemTotal);
-        info.append(name, price);
+    if (!subtotalElement) return 0;
 
-        const controls = document.createElement("div");
-        controls.className = "cart-controls";
-        const minus = document.createElement("button");
-        minus.textContent = "−";
-        minus.className = "cart-quantity-button";
-        minus.onclick = () => decreaseCartItem(item.name);
-        const quantity = document.createElement("span");
-        quantity.className = "cart-quantity";
-        quantity.textContent = item.quantity;
-        const plus = document.createElement("button");
-        plus.textContent = "+";
-        plus.className = "cart-quantity-button";
-        plus.onclick = () => increaseCartItem(item.name);
-        const remove = document.createElement("button");
-        remove.textContent = "Remove";
-        remove.className = "cart-remove-button";
-        remove.onclick = () => removeCartItem(item.name);
-
-        controls.append(minus, quantity, plus);
-        row.append(imageBox, info, controls, remove);
-        container.appendChild(row);
-        subtotal += itemTotal;
-    });
-    subtotalDisplay.textContent = money(subtotal);
-}
-function clearCart() {
-    if (!confirm("Are you sure you want to clear your cart?")) return;
-    localStorage.removeItem("cart");
-    cartBoi();
+    return Number(subtotalElement.textContent.replace("$", "")) || 0;
 }
 
+function updateCheckoutTotal() {
+    const subtotal = getSubtotal();
+    const taxElement = document.querySelector(".checkoutTax");
+    const tipDisplay = document.querySelector(".checkoutTip");
 
-/* CHECKOUT PAGE */
-function checkoutBoi() {
-    const itemContainer = document.querySelector(".checkoutItems");
-    const subtotalDisplay = document.querySelector(".checkoutSubtotal");
-    const taxDisplay = document.querySelector(".checkoutTax");
-    if (!itemContainer || !subtotalDisplay || !taxDisplay) return;
+    if (!taxElement || !tipDisplay) return;
 
-    const cart = getCart();
-    itemContainer.innerHTML = "";
-    let subtotal = 0;
+    const tax = Number(taxElement.textContent.replace("$", "")) || 0;
+    const total = subtotal + tax + tipAmount;
 
-    if (cart.length === 0) {
-        itemContainer.textContent = "Your cart is empty!";
-    } else {
-        cart.forEach(item => {
-            const price = Number(item.price);
-            const quantity = Number(item.quantity);
-            const itemTotal = price * quantity;
-            subtotal += itemTotal;
+    tipDisplay.textContent = money(tipAmount);
 
-            const card = document.createElement("div");
-            card.className = "checkout-item";
-            if (item.image) {
-                const image = document.createElement("img");
-                image.src = item.image;
-                image.alt = item.name;
-                card.appendChild(image);
-            }
-
-            const info = document.createElement("div");
-            info.className = "checkout-item-info";
-            const name = document.createElement("h3");
-            name.textContent = item.name;
-            const unit = document.createElement("p");
-            unit.textContent = `Price: ${money(price)}`;
-            const qty = document.createElement("p");
-            qty.textContent = `Quantity: ${quantity}`;
-            const total = document.createElement("p");
-            total.textContent = `Total: ${money(itemTotal)}`;
-            info.append(name, unit, qty, total);
-            card.appendChild(info);
-            itemContainer.appendChild(card);
-        });
-    }
-
-    const tax = subtotal * 0.06;
-    subtotalDisplay.textContent = money(subtotal);
-    taxDisplay.textContent = money(tax);
     document.querySelectorAll(".checkoutTotal").forEach(element => {
-        element.textContent = money(subtotal + tax);
+        element.textContent = money(total);
     });
-}
 
-/* DELIVERY DETAILS */
-function updateDeliveryOption() {
-    const option = document.getElementById("delivery-option");
-    const waitTime = document.getElementById("wait-time");
-    const fields = document.getElementById("delivery-fields");
-    if (!option || !waitTime || !fields) return;
-
-    if (option.value === "pickup") {
-        waitTime.textContent = "Estimated Pickup Time: 30-45 minutes";
-        fields.style.display = "none";
-    } else {
-        waitTime.textContent = "Estimated Delivery Time: 45-60 minutes";
-        fields.style.display = "block";
+    if (document.getElementById("cash-amount")) {
+        calculateChange();
     }
 }
-function validateDeliveryInfo() {
-    const option = document.getElementById("delivery-option");
-    if (!option || option.value === "pickup") return true;
 
-    const name = document.getElementById("delivery-name").value.trim();
-    const phone = document.getElementById("delivery-phone").value.trim();
-    const address = document.getElementById("delivery-address").value.trim();
-    const city = document.getElementById("delivery-city").value.trim();
-    const zip = document.getElementById("delivery-zip").value.trim();
+function addTip(percentage, button) {
+    selectedTip = percentage;
 
-    if (!name || !phone || !address || !city || !zip) {
-        alert("Please complete all required delivery information!");
-        return false;
-    }
-    if (phone.replace(/\D/g, "").length !== 10) {
-        alert("Please enter a valid 10-digit phone number!");
-        return false;
-    }
-    if (!/^\d{5}(-\d{4})?$/.test(zip)) {
-        alert("Please enter a valid ZIP code!");
-        return false;
-    }
-    return true;
-}
+    tipAmount = getSubtotal() * percentage;
 
-/* PAYMENT METHOD DISPLAY */
-function showPaymentFields() {
-    const selected = document.querySelector('input[name="payment-method"]:checked');
-    if (!selected) return;
-    const cash = document.getElementById("cash-fields");
-    const card = document.getElementById("card-fields");
-    const apple = document.getElementById("apple-fields");
-    if (card) card.style.display = selected.value === "card" ? "block" : "none";
-    if (apple) apple.style.display = selected.value === "apple" ? "block" : "none";
-    if (cash) cash.style.display = selected.value === "cash" ? "block" : "none";
-}
+    document.getElementById("custom-tip").value = "";
 
-/* CASH CALCULATOR */
-function getOrderTotal() {
-    const display = document.querySelector(".price-breakdown .checkoutTotal");
-    return display ? Number(display.textContent.replace("$", "").trim()) || 0 : getCheckoutTotal();
-}
-function setCashAmount(amount) {
-    const input = document.getElementById("cash-amount");
-    if (!input) return;
-    input.value = amount;
-    calculateChange();
-}
-function setCashExact() {
-    const input = document.getElementById("cash-amount");
-    if (!input) return;
-    input.value = getOrderTotal().toFixed(2);
-    calculateChange();
-}
-function calculateChange() {
-    const input = document.getElementById("cash-amount");
-    const change = document.getElementById("cash-change");
-    const error = document.getElementById("cash-error");
-    if (!input || !change || !error) return;
-
-    if (input.value.trim() === "") {
-        change.textContent = "$0.00";
-        error.textContent = "";
-        return;
-    }
-    const cash = Number(input.value);
-    const total = getOrderTotal();
-    if (!Number.isFinite(cash) || cash < total) {
-        change.textContent = "$0.00";
-        error.textContent = `You need ${money(total - (Number.isFinite(cash) ? cash : 0))} more.`;
-        return;
-    }
-    change.textContent = money(cash - total);
-    error.textContent = "";
-}
-
-/* SAVE ORDER AND REDIRECT */
-function submitDemoOrder(paymentMethod) {
-    const cart = getCart();
-    if (cart.length === 0) return alert("Your cart is empty!");
-    if (!validateDeliveryInfo()) return;
-
-    const method = String(paymentMethod).toLowerCase();
-    const subtotal = cart.reduce(
-        (sum, item) => sum + Number(item.price) * Number(item.quantity), 0
-    );
-    const tax = subtotal * 0.06;
-    const total = subtotal + tax;
-
-    if (method === "cash") {
-        const input = document.getElementById("cash-amount");
-        const cash = Number(input.value);
-        if (!input || input.value.trim() === "" || !Number.isFinite(cash) || cash < total) {
-            return alert("Please enter enough cash to cover your order.");
-        }
-        if (!confirm(
-            `Cash payment\n\nOrder total: ${money(total)}\nCash given: ${money(cash)}\nChange due: ${money(cash - total)}\n\nSubmit your demonstration order?`
-        )) return;
-    }
-
-    if (method === "card") {
-        const cardName = document.getElementById("card-name").value.trim();
-        const cardNumber = document.getElementById("card-number").value.trim();
-        const expiry = document.getElementById("card-expiry").value.trim();
-        const cvv = document.getElementById("card-cvv").value.trim();
-        if (!cardName || !cardNumber || !expiry || !cvv) {
-            return alert("Please complete the demonstration card fields.");
-        }
-        if (!confirm(`Demonstration card order\n\nOrder total: ${money(total)}\n\nSubmit this order?`)) return;
-    }
-
-    const orderType = document.getElementById("delivery-option").value || "pickup";
-    const now = Date.now();
-    const order = {
-        orderNumber: "ORD-" + now.toString().slice(-8),
-        startTime: now,
-        duration: (orderType === "delivery" ? 55 : 40) * 60 * 1000,
-        paymentMethod: paymentMethod,
-        orderType,
-        items: cart,
-        subtotal,
-        tax,
-        total
-    };
-
-    localStorage.setItem("activeOrder", JSON.stringify(order));
-    localStorage.removeItem("cart");
-    window.location.href = "receipt.html";
-}
-function applePayDemo() {
-    if (getCart().length === 0) return alert("Your cart is empty!");
-    if (!validateDeliveryInfo()) return;
-    const total = getCheckoutTotal();
-    if (!confirm(`Apple Pay demonstration\n\nTotal: ${money(total)}\n\nConfirm this demonstration order?`)) return;
-    submitDemoOrder("Apple Pay");
-}
-
-/* RECEIPT */
-function displayReceipt() {
-    const receipt = document.querySelector(".receipt");
-    if (!receipt) return;
-
-    let order;
-    try {
-        order = JSON.parse(localStorage.getItem("activeOrder"));
-    } catch {
-        order = null;
-    }
-    if (!order) {
-        receipt.innerHTML = "<h2>No order found.</h2><p>Please return to the menu and place an order.</p>";
-        return;
-    }
-
-    const setText = (id, value) => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = value;
-    };
-    setText("receipt-order-number", order.orderNumber || "N/A");
-    setText("receipt-date", new Date(order.startTime).toLocaleString());
-    setText("receipt-type", (order.orderType || "pickup").toUpperCase());
-    setText("receipt-payment", (order.paymentMethod || "N/A").toUpperCase());
-    setText("receipt-subtotal", money(order.subtotal));
-    setText("receipt-tax", money(order.tax));
-    setText("receipt-total", money(order.total));
-
-    const itemContainer = document.getElementById("receipt-items");
-    if (!itemContainer) return;
-    itemContainer.innerHTML = "";
-
-    (order.items || []).forEach(item => {
-        const row = document.createElement("div");
-        row.className = "receipt-item";
-        const name = document.createElement("span");
-        name.textContent = `${item.name} x${item.quantity}`;
-        const price = document.createElement("span");
-        price.textContent = money(Number(item.price) * Number(item.quantity));
-        row.append(name, price);
-        itemContainer.appendChild(row);
+    document.querySelectorAll("#tip button").forEach(btn => {
+        btn.classList.remove("active");
     });
+
+    if (button) button.classList.add("active");
+
+    updateCheckoutTotal();
 }
 
-/* ORDER TRACKER */
+function customTip() {
+    const input = document.getElementById("custom-tip");
 
-function startOrderTracking() {
-    const bar = document.getElementById("order-progress");
-    const stage = document.getElementById("order-stage");
-    const percentDisplay = document.getElementById("progress-percent");
-    const timeDisplay = document.getElementById("time-remaining");
-    if (!bar || !stage || !percentDisplay || !timeDisplay) return;
+    tipAmount = Math.max(0, Number(input.value) || 0);
+    selectedTip = 0;
 
-    let order;
-    try {
-        order = JSON.parse(localStorage.getItem("activeOrder"));
-    } catch {
-        order = null;
-    }
-    if (!order || !order.startTime || !order.duration) {
-        stage.textContent = "No active order found.";
-        timeDisplay.textContent = "";
-        return;
-    }
+    document.querySelectorAll("#tip button").forEach(btn => {
+        btn.classList.remove("active");
+    });
 
-    function updateProgress() {
-        const elapsed = Date.now() - order.startTime;
-        const progress = Math.min((elapsed / order.duration) * 100, 100);
-        const remaining = Math.max(order.duration - elapsed, 0);
-        const minutes = Math.floor(remaining / 60000);
-        const seconds = Math.floor((remaining % 60000) / 1000);
+    updateCheckoutTotal();
 
-        bar.style.width = `${progress}%`;
-        percentDisplay.textContent = `${Math.floor(progress)}%`;
-        if (progress < 25) stage.textContent = "Order Received";
-        else if (progress < 75) stage.textContent = "Preparing Your Food";
-        else if (progress < 100) stage.textContent = "Almost Ready!";
-        else stage.textContent = "Your Order Is Ready!";
-
-        timeDisplay.textContent = progress >= 100
-            ? "Estimated time reached!"
-            : `${minutes}m ${seconds}s remaining`;
-    }
-
-    if (orderTrackingInterval) clearInterval(orderTrackingInterval);
-    updateProgress();
-    orderTrackingInterval = setInterval(updateProgress, 1000);
+    console.log("Custom tip:", tipAmount);
 }
-
-/* INITIALIZE EACH PAGE ONCE */
-document.addEventListener("DOMContentLoaded", function () {
-    setupAccountForms();
-    updateNavigation();
-    setupProfilePicture();
-
-    cartBoi();
-    checkoutBoi();
-    loadDeletedOriginalMenuItems();
-    updateMenuQuantities();
-
-    updateDeliveryOption();
-    showPaymentFields();
-    loadSavedMenuItems();
-
-    if (document.querySelector(".receipt")) {
-        displayReceipt();
-        startOrderTracking();
-    }
-});

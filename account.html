@@ -18,21 +18,62 @@
             <a href="login.html" class="login">Login</a>
             <a href="account.html" class="account">
                 <img id="nav-profile-picture"
-                    src="images/default-profile.png"
+                    src="images/default-profile.jpg"
                     alt="Account">
             </a>
             
         </nav>
     </header>
-    <button class="log-out" onclick="managerLogOut()">Log Out</button>
-    <label for="profile-upload">Change Profile Picture</label>
-    <input type="file" id="profile-upload" accept="image/*">
-    <div class="profile-container">
-    <img id="profile-picture" src="images/default-profile.png" alt="Profile Picture">
+    <main class="account-section">
 
-    <h2 id="profile-username"></h2>
-    <p id="profile-role"></p>
-</div>
+    <div class="account-heading">
+        <p class="eyebrow">PERSONAL PROFILE</p>
+        <h1>Your Account</h1>
+        <p class="account-subtitle">Manage your information and preferences.</p>
+        <div class="hero-rule"></div>
+    </div>
+
+    <section class="profile-container">
+
+        <div class="profile-top">
+            <div class="profile-picture-wrapper">
+                <img id="profile-picture"
+                    src="images/default-profile.png"
+                    alt="Profile Picture">
+            </div>
+
+            <label for="profile-upload" class="upload-button">
+                Change Profile Picture
+            </label>
+
+            <input type="file" id="profile-upload" accept="image/*">
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="profile-information">
+            <p class="profile-label">ACCOUNT NAME</p>
+            <h2 id="profile-username"></h2>
+
+            <p class="profile-label role-label">ACCOUNT TYPE</p>
+            <span id="profile-role" class="role-display"></span>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="account-actions">
+            <button class="log-out" onclick="managerLogOut()">
+                Log Out
+            </button>
+        </div>
+
+    </section>
+
+    <p class="account-note">
+        Běi Dōng Nán Xī Měishí · Member Account
+    </p>
+
+</main>
 
     <footer class="footer">
         <div class="footer-brand">Běi Dōng Nán Xī Měishí</div>
@@ -45,5 +86,6 @@
         <p>© Běi Dōng Nán Xī Měishí</p>
     </footer>
     <script src="script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
 </body>
 </html>
