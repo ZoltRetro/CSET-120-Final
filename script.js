@@ -1030,6 +1030,9 @@ document.addEventListener("DOMContentLoaded", function () {
     setupProfilePicture();
     setupAccountInfo();
 
+    loadDeletedOriginalMenuItems();
+    loadSavedMenuItems();
+    
     cartBoi();
     checkoutBoi();
     updateMenuQuantities();
