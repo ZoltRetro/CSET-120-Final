@@ -1032,7 +1032,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     loadDeletedOriginalMenuItems();
     loadSavedMenuItems();
-    
+
     cartBoi();
     checkoutBoi();
     updateMenuQuantities();
@@ -1046,7 +1046,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
-/* -------------------- INLINE HTML HANDLER EXPORTS -------------------- */
 /* These make functions available to onclick/onchange attributes. */
 
 window.addItem = addItem;
