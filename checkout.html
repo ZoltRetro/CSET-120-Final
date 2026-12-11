@@ -27,7 +27,7 @@
             <a href="login.html" class="login">Login</a>
             <a href="account.html" class="account">
                 <img id="nav-profile-picture"
-                    src="images/default-profile.png"
+                    src="images/default-profile.jpg"
                     alt="Account">
             </a>
         </nav>
@@ -88,7 +88,20 @@
                     <button type="button" onclick="addTip(0, this)">No Tip</button>
                 </div>
 
-                <input type="number" id="custom-tip" placeholder="Custom tip ($)" min="0" step="0.01"oninput="customTip()">
+                <div class="custom-tip-container">
+                    <label for="custom-tip">Custom Tip</label>
+                        <div class="custom-tip-input">
+                            <span>$</span>
+                                <input
+                                    type="number"
+                                    id="custom-tip"
+                                    placeholder="Enter amount"
+                                    min="0"
+                                    step="0.01"
+                                    oninput="customTip()"
+                                >
+                            </div>
+                        </div>
 
                 </div>
 

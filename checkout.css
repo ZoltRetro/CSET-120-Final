@@ -287,7 +287,8 @@ body {
 
 .checkoutSubtotal,
 .checkoutTax,
-.checkoutTotal {
+.checkoutTotal,
+.checkoutTip {
     font-family: 'Cinzel', serif;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -334,30 +335,57 @@ body {
     color: white;
 }
 
-#custom-tip {
-    margin-top: 18px;
-}
-
-#custom-tip label {
-    display: block;
-    color: var(--muted);
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    margin-bottom: 9px;
-}
-
-#custom-tip input {
+.custom-tip-container {
+    margin-top: 15px;
     width: 100%;
-    padding: 12px;
-    background: #100b0b;
-    color: var(--cream);
-    border: 1px solid #492027;
-    border-radius: 3px;
-    outline: none;
 }
 
-#custom-tip input:focus {
-    border-color: var(--gold);
+.custom-tip-container label {
+    display: block;
+    color: #d4af70;
+    font-size: 14px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.custom-tip-input {
+    display: flex;
+    align-items: center;
+    background: #151010;
+    border: 1px solid #51302b;
+    border-radius: 6px;
+    padding: 0 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.custom-tip-input:focus-within {
+    border-color: #c49a52;
+    box-shadow: 0 0 8px rgba(196, 154, 82, 0.2);
+}
+
+.custom-tip-input span {
+    color: #c49a52;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.custom-tip-input input {
+    width: 100%;
+    padding: 12px 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f5e8d0;
+    font-size: 15px;
+}
+
+.custom-tip-input input::placeholder {
+    color: #76645e;
+}
+
+.custom-tip-input input::-webkit-inner-spin-button,
+.custom-tip-input input::-webkit-outer-spin-button {
+    opacity: 1;
 }
 
 
