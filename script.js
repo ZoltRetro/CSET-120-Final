@@ -42,7 +42,7 @@ let passwords = readArray("passwords");
 const manager = {
     username: "BigBoy67",
     badge: "00000001",
-    password: "cock"
+    password: "Manager123"
 };
 
 /* -------------------- CUSTOMER SIGNUP / LOGIN -------------------- */
